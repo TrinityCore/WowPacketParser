@@ -1098,6 +1098,14 @@ namespace WowPacketParser.Enums.Version
                 {
                     return ClientVersionBuild.V12_1_5_70340;
                 }
+                case ClientVersionBuild.V12_1_7_71138:
+                case ClientVersionBuild.V12_1_7_71238:
+                case ClientVersionBuild.V12_1_7_71240:
+                case ClientVersionBuild.V12_1_7_71263:
+                case ClientVersionBuild.V12_1_7_71319:
+                {
+                    return ClientVersionBuild.V12_1_7_71138;
+                }
                 case ClientVersionBuild.V1_13_2_31446:
                 case ClientVersionBuild.V1_13_2_31650:
                 case ClientVersionBuild.V1_13_2_31687:
