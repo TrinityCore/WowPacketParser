@@ -13,7 +13,7 @@ namespace WowPacketParser.Store.Objects
         [DBFieldName("QuestType")]
         public QuestType? QuestType;
 
-        [DBFieldName("QuestLevel", TargetedDatabaseFlag.TillBattleForAzeroth | TargetedDatabaseFlag.AnyClassic)]
+        [DBFieldName("QuestLevel", TargetedDatabaseFlag.TillBattleForAzeroth | TargetedDatabaseFlag.AnyClassic | TargetedDatabaseFlag.SinceMidnight)]
         public int? QuestLevel;
 
         [DBFieldName("ScalingFactionGroup", TargetedDatabaseFlag.BattleForAzeroth | TargetedDatabaseFlag.Classic)]
@@ -30,7 +30,7 @@ namespace WowPacketParser.Store.Objects
         [DBFieldName("ContentTuningID", TargetedDatabaseFlag.SinceShadowlands)]
         public int? ContentTuningID;
 
-        [DBFieldName("MinLevel", TargetedDatabaseFlag.TillBattleForAzeroth | TargetedDatabaseFlag.AnyClassic)]
+        [DBFieldName("MinLevel", TargetedDatabaseFlag.TillBattleForAzeroth | TargetedDatabaseFlag.AnyClassic | TargetedDatabaseFlag.SinceMidnight)]
         public int? MinLevel;
 
         [DBFieldName("MaxLevel", TargetedDatabaseFlag.Cataclysm)]

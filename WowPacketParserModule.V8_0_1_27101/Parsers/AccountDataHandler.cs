@@ -29,9 +29,12 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
 
             uint characterNameLength = packet.ReadBits(6);
             uint realmNameLength = packet.ReadBits(9);
+            uint surnameLength = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(9) : 0;
 
             packet.ReadWoWString("Name", characterNameLength, idx);
             packet.ReadWoWString("RealmName", realmNameLength, idx);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadWoWString("Surname", surnameLength, idx);
         }
 
         [Parser(Opcode.SMSG_GET_ACCOUNT_CHARACTER_LIST_RESULT)]

@@ -38,6 +38,8 @@ namespace WowPacketParserModule.V10_0_0_46181.Parsers
         public static void ReadFactionStandingData(Packet packet, params object[] indexes)
         {
             packet.ReadInt32("Index", indexes);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadInt32("Delta", indexes);
             packet.ReadInt32("Standing", indexes);
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V10_2_6_53840))
                 packet.ReadInt32("FactionID", indexes);

@@ -232,11 +232,14 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
         {
             PacketAuraUpdate packetAuraUpdate = packet.Holder.AuraUpdate = new();
             packet.ReadBit("UpdateAll");
-            var count = packet.ReadBits("AurasCount", 9);
+            var count = ClientVersion.RemovedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits("AurasCount", 9) : 0;
             var guid = WowGuid128.Empty;
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_0_69214))
                 guid = packet.ReadPackedGuid128("UnitGUID");
+
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                count = packet.ReadUInt32("AurasCount");
 
             var auras = new List<Aura>();
             for (var i = 0; i < count; ++i)

@@ -26,6 +26,9 @@ namespace WowPacketParserModule.V7_0_3_22248.Parsers
 
             packet.ReadByte("BreedQuality", idx);
 
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadUInt64("SuperDistrictUnlockFlags", idx);
+
             packet.ResetBitReader();
 
             var customNameLength = packet.ReadBits(7);

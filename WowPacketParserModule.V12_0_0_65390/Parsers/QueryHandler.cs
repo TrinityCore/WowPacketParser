@@ -27,7 +27,11 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             };
 
             quest.QuestType = packet.ReadInt32E<QuestType>("QuestType");
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                quest.QuestLevel = packet.ReadInt32("QuestLevel");
             quest.QuestPackageID = (uint)packet.ReadInt32("QuestPackageID");
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                quest.MinLevel = packet.ReadInt32("QuestMinLevel");
             quest.ContentTuningID = packet.ReadInt32("ContentTuningID");
             quest.QuestSortID = (QuestSort)packet.ReadInt32("QuestSortID");
             quest.QuestInfoID = packet.ReadInt32E<QuestInfo>("QuestInfoID");

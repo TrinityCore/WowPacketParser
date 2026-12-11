@@ -123,6 +123,8 @@ namespace WowPacketParserModule.V6_0_2_19033.Parsers
         {
             packet.ReadInt32("ClientToken");
             packet.ReadPackedGuid128("CharacterGuid");
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadBit("ShouldLoadData");
         }
 
         [Parser(Opcode.SMSG_UNDELETE_CHARACTER_RESPONSE)]

@@ -26,9 +26,12 @@ namespace WowPacketParserModule.V10_0_0_46181.Parsers
             packet.ReadPackedGuid128("TargetGUID");
             packet.ReadUInt32("TargetVirtualRealmAddress");
             var targetLen = packet.ReadBits(9);
+            var targetSurnameLen = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(9) : 0;
             var textLen = packet.ReadBits(11);
 
             packet.ReadDynamicString("Target", targetLen);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadDynamicString("TargetSurname", targetSurnameLen);
             packet.ReadDynamicString("Text", textLen);
         }
 
@@ -42,9 +45,12 @@ namespace WowPacketParserModule.V10_0_0_46181.Parsers
             packet.ReadUInt32("PlayerVirtualRealmAddress");
 
             var playerNameLen = packet.ReadBits(9);
+            var playerSurnameLen = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(9) : 0;
             var channelNameLen = packet.ReadBits(8);
 
             packet.ReadDynamicString("PlayerName", playerNameLen);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadDynamicString("TargetSurname", playerSurnameLen);
             packet.ReadDynamicString("ChannelName", channelNameLen);
         }
     }

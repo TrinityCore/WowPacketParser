@@ -242,9 +242,9 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
                 ClientVersion.IsWotLKClientVersionBuild(ClientVersion.Build))
                 packet.ReadUInt32("RequestID");
 
-            var bits568 = packet.ReadBits("List count", 6);
+            var count = packet.ReadBits("List count", 6);
 
-            for (var i = 0; i < bits568; ++i)
+            for (var i = 0; i < count; ++i)
                 ReadWhoEntry(packet, i);
         }
 

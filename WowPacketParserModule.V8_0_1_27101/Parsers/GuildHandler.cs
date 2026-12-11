@@ -24,6 +24,8 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
                 packet.ReadInt32("BorderColor");
                 packet.ReadInt32("BorderStyle");
                 packet.ReadInt32("BackgroundColor");
+                if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                    packet.ReadInt32("SuperDistrictID");
 
                 var nameLen = 0u;
                 if (ClientVersion.RemovedInVersion(ClientVersionBuild.V12_1_0_69214))

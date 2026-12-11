@@ -43,6 +43,9 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
         public static void ReadAvailableCharacterTemplateSet(Packet packet, params object[] indexes)
         {
             packet.ReadUInt32("TemplateSetId", indexes);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadUInt32("Purpose", indexes);
+
             var templateClasses = packet.ReadUInt32();
             for (var j = 0; j < templateClasses; ++j)
             {

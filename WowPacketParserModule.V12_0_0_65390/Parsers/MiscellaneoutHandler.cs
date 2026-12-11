@@ -50,7 +50,8 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             packet.ReadUInt32("RewardsVersion", "RAFSystem");
 
             packet.ReadUInt32("CommercePricePollTimeSeconds");
-            packet.ReadUInt32("KioskSessionDurationMinutes");
+            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadUInt32("KioskSessionDurationMinutes");
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_0_69214))
                 ReadQuickJoinConfig(packet, "QuickJoinConfig");
@@ -112,8 +113,11 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             packet.ReadBit("TutorialEnabled");
             packet.ReadBit("VeteranTokenRedeemWillKick");
             packet.ReadBit("WorldTokenRedeemWillKick");
-            packet.ReadBit("KioskModeEnabled");
-            packet.ReadBit("CompetitiveModeEnabled");
+            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V12_1_7_71138))
+            {
+                packet.ReadBit("KioskModeEnabled");
+                packet.ReadBit("CompetitiveModeEnabled");
+            }
             packet.ReadBit("RedeemForBalanceAvailable");
 
             packet.ReadBit("WarModeEnabled");
@@ -192,9 +196,11 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             packet.ReadBit("VeteranTokenRedeemWillKick");
             packet.ReadBit("WorldTokenRedeemWillKick");
             packet.ReadBit("ExpansionPreorderInStore");
-            packet.ReadBit("KioskModeEnabled");
-
-            packet.ReadBit("CompetitiveModeEnabled");
+            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V12_1_7_71138))
+            {
+                packet.ReadBit("KioskModeEnabled");
+                packet.ReadBit("CompetitiveModeEnabled");
+            }
             packet.ReadBit("BoostEnabled");
             packet.ReadBit("TrialBoostEnabled");
             packet.ReadBit("RedeemForBalanceAvailable");
@@ -231,6 +237,14 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             packet.ReadBit("NavBarEnabled");
             packet.ReadBit("GlobalUserGeneratedContentMuteEnabled");
             packet.ReadBit("AccountUserGeneratedContentIsRisky");
+            var hasSplashScreenGameMode = false;
+            var hasSplashScreenGameModeRecId = false;
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+            {
+                packet.ReadBit("ShowRealmsCheatButton");
+                hasSplashScreenGameMode = packet.ReadBit("HasSplashScreenGameMode");
+                hasSplashScreenGameModeRecId = packet.ReadBit("HasSplashScreenGameModeRecId");
+            }
 
             packet.ResetBitReader();
 
@@ -238,7 +252,8 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
                 V6_0_2_19033.Parsers.MiscellaneousHandler.ReadCliEuropaTicketConfig(packet, "EuropaTicketSystemStatus");
 
             packet.ReadUInt32("CommercePricePollTimeSeconds");
-            packet.ReadUInt32("KioskSessionDurationMinutes");
+            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadUInt32("KioskSessionDurationMinutes");
             packet.ReadInt64("RedeemForBalanceAmount");
             packet.ReadInt32("MaxCharactersOnThisRealm");
             var liveRegionCharacterCopySourceRegionsCount = packet.ReadUInt32("LiveRegionCharacterCopySourceRegionsCount");
@@ -269,6 +284,12 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
 
             packet.ReadDynamicString("RealmHiddenAlert", realmHiddenAlertLen);
 
+            if (hasSplashScreenGameMode)
+                packet.ReadByte("SplashScreenGameMode");
+
+            if (hasSplashScreenGameModeRecId)
+                packet.ReadInt32("SplashScreenGameModeRecId");
+
             for (var i = 0; i < liveRegionCharacterCopySourceRegionsCount; i++)
                 packet.ReadUInt32("LiveRegionCharacterCopySourceRegion", i);
 
@@ -283,6 +304,113 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
 
             for (var i = 0; i < debugTimeEventCount; ++i)
                 V9_0_1_36216.Parsers.MiscellaneousHandler.ReadDebugTimeInfo(packet, "DebugTimeEvent", i);
+        }
+
+        public static void ReadDynamicDistrict(Packet packet, params object[] idx)
+        {
+            packet.ReadUInt32("Id", idx);
+            packet.ReadUInt32("SuperDistrictID", idx);
+            packet.ReadUInt32("LocaleID", idx);
+            packet.ReadUInt32("DatacenterLocalityID", idx);
+            packet.ReadSByte("PvpFaction", idx);
+        }
+
+        public static void ReadWhoEntry(Packet packet, params object[] idx)
+        {
+            V8_0_1_27101.Parsers.CharacterHandler.ReadPlayerGuidLookupData(packet, idx);
+
+            packet.ReadPackedGuid128("GuildGUID", idx);
+
+            packet.ReadUInt32("GuildVirtualRealmAddress", idx);
+            packet.ReadInt32<AreaId>("AreaID", idx);
+            packet.ReadInt32<AreaId>("AreaID2", idx);
+            packet.ReadInt32<AreaId>("AreaID3", idx);
+            ReadDynamicDistrict(packet, idx, "District");
+
+            packet.ResetBitReader();
+            var guildNameLen = packet.ReadBits(7);
+            packet.ReadBit("IsGM", idx);
+            packet.ReadBit("IsSearchable", idx);
+
+            packet.ReadWoWString("GuildName", guildNameLen, idx);
+        }
+
+        [Parser(Opcode.CMSG_WHO, ClientVersionBuild.V12_1_7_71138)]
+        public static void HandleWhoRequest(Packet packet)
+        {
+
+            packet.ReadInt32("MinLevel");
+            packet.ReadInt32("MaxLevel");
+            for (var i = 0; i < 2; ++i)
+                packet.ReadInt32("RaceFilter", i);
+
+            packet.ReadInt32("ClassFilter");
+
+            packet.ResetBitReader();
+
+            var nameLen = packet.ReadBits(6);
+            var surnameLength = packet.ReadBits(9);
+            var virtualRealmNameLen = packet.ReadBits(9);
+            var guildLen = packet.ReadBits(7);
+            var guildVirtualRealmNameLen = packet.ReadBits(9);
+            var wordCount = packet.ReadBits(3);
+
+            packet.ReadBit("ShowEnemies");
+            packet.ReadBit("ShowArenaPlayers");
+            packet.ReadBit("ExactName");
+            packet.ReadBit("NameChecksFirstNameOnly");
+            var areaCount = packet.ReadBits(6);
+            var hasServerInfo = packet.ReadBit("HasServerInfo");
+            packet.ResetBitReader();
+
+            for (var i = 0; i < wordCount; ++i)
+            {
+                var bits0 = packet.ReadBits(7);
+                packet.ReadWoWString("Word", bits0, i);
+                packet.ResetBitReader();
+            }
+
+            packet.ReadWoWString("Name", nameLen);
+            packet.ReadWoWString("Surname", surnameLength);
+            packet.ReadWoWString("VirtualRealmName", virtualRealmNameLen);
+            packet.ReadWoWString("Guild", guildLen);
+            packet.ReadWoWString("GuildVirtualRealmName", guildVirtualRealmNameLen);
+
+            for (var i = 0; i < areaCount; ++i)
+                packet.ReadUInt32<AreaId>("Area", i);
+
+            // WhoRequestServerInfo
+            if (hasServerInfo)
+            {
+                packet.ReadInt32("FactionGroup");
+                packet.ReadInt32("Locale");
+                packet.ReadInt32("RequesterVirtualRealmAddress");
+                packet.ReadInt32("MaxResults");
+                ReadDynamicDistrict(packet, "District");
+                packet.ReadPackedGuid128("RequestingPlayer");
+            }
+
+            packet.ResetBitReader();
+            packet.ReadUInt32("RequestID");
+            packet.ReadByteE<WhoRequestOrigin>("Origin");
+            packet.ReadBit("IsFromAddon");
+        }
+
+        [Parser(Opcode.SMSG_WHO, ClientVersionBuild.V12_1_7_71138)]
+        public static void HandleWho(Packet packet)
+        {
+            packet.ReadUInt32("RequestID");
+            var count = packet.ReadUInt32("List count");
+
+            for (var i = 0; i < count; ++i)
+                ReadWhoEntry(packet, i);
+        }
+
+        [Parser(Opcode.CMSG_WHO_IS, ClientVersionBuild.V12_1_7_71138)]
+        public static void HandleWhoIsRequest(Packet packet)
+        {
+            var len = packet.ReadBits(9);
+            packet.ReadWoWString("CharName", len);
         }
     }
 }

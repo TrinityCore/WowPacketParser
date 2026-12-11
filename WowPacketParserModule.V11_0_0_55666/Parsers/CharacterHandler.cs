@@ -87,12 +87,16 @@ namespace WowPacketParserModule.V11_0_0_55666.Parsers
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V11_1_0_59347))
                 packet.ReadUInt32("RealmQueue", idx);
 
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadUInt32("SuperDistrictID", idx);
+
             for (var j = 0u; j < customizationCount; ++j)
                 V9_0_1_36216.Parsers.CharacterHandler.ReadChrCustomizationChoice(packet, idx, "Customizations", j);
 
             packet.ResetBitReader();
 
             var nameLength = packet.ReadBits(6);
+            var surnameLength = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(6) : 0;
             var firstLogin = packet.ReadBit("FirstLogin", idx);
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V11_1_0_59347))
             {
@@ -101,6 +105,8 @@ namespace WowPacketParserModule.V11_0_0_55666.Parsers
             }
 
             var name = packet.ReadWoWString("Character Name", nameLength, idx);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadWoWString("Surname", surnameLength, idx);
 
             if (firstLogin)
             {

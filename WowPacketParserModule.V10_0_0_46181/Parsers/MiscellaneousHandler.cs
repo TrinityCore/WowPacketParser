@@ -80,6 +80,9 @@ namespace WowPacketParserModule.V10_0_0_46181.Parsers
             var hasRechargeCycleStartTime = false;
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V10_1_0_49407))
                 hasRechargeCycleStartTime = packet.ReadBit("HasRechargeCycleStartTime");
+            var hasOverflownCurrencyID = false;
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V10_2_0_52038))
+                hasOverflownCurrencyID = packet.ReadBit("HasOverflownCurrencyID");
 
             if (hasWeeklyQuantity)
                 packet.ReadInt32("WeeklyQuantity");
@@ -110,6 +113,9 @@ namespace WowPacketParserModule.V10_0_0_46181.Parsers
 
             if (hasRechargeCycleStartTime)
                 packet.ReadTime64("RechargeCycleStartTime");
+
+            if (hasOverflownCurrencyID)
+                packet.ReadInt32("OverflownCurrencyID");
         }
 
         [Parser(Opcode.SMSG_DISPLAY_TOAST)]

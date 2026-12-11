@@ -9,6 +9,9 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
         [Parser(Opcode.SMSG_SEASON_INFO)]
         public static void HandleSeasonInfo(Packet packet)
         {
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadTime64("CurrentPvpSeasonEnd");
+
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V9_2_0_42423))
                 packet.ReadInt32("MythicPlusDisplaySeasonID");
 
@@ -24,8 +27,8 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V10_2_7_54577))
             {
-                packet.ReadBit("Unknown1027_2");
-                packet.ReadBit("Unknown1027_3");
+                packet.ReadBit("CurrentArenaSeasonUsesTeams");
+                packet.ReadBit("PreviousArenaSeasonUsesTeams");
             }
         }
     }

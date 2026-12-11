@@ -223,5 +223,12 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             packet.ReadInt32("Delay");
             packet.ReadBit("IsTransfer");
         }
+
+        [Parser(Opcode.CMSG_CANCEL_TEMP_ENCHANTMENT, ClientVersionBuild.V12_1_7_71138)]
+        public static void HandleCancelTempEnchantment(Packet packet)
+        {
+            packet.ReadUInt32("Slot");
+            packet.ReadInt32("EnchantSlot");
+        }
     }
 }

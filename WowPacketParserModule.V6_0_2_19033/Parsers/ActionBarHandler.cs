@@ -12,7 +12,13 @@ namespace WowPacketParserModule.V6_0_2_19033.Parsers
         [Parser(Opcode.SMSG_UPDATE_ACTION_BUTTONS)]
         public static void HandleActionButtons(Packet packet)
         {
-            var buttonCount = ClientVersion.AddedInVersion(ClientType.Dragonflight) ? 180 : 132;
+            int buttonCount;
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                buttonCount = 360;
+            else if (ClientVersion.AddedInVersion(ClientType.Dragonflight))
+                buttonCount = 180;
+            else
+                buttonCount = 132;
 
             for (int i = 0; i < buttonCount; ++i)
             {
@@ -59,12 +65,14 @@ namespace WowPacketParserModule.V6_0_2_19033.Parsers
         [Parser(Opcode.CMSG_SET_ACTION_BUTTON)]
         public static void HandleSetActionButton(Packet packet)
         {
-            uint action = packet.ReadUInt32();
-            uint type = packet.ReadUInt32();
+            var data = packet.ReadUInt64();
 
-            packet.AddValue("Action ", action);
-            packet.AddValue("Type ", type);
-            packet.ReadByte("Slot Id");
+            packet.AddValue("Action ", data & 0xFFFFFFFFFFFFFFu);
+            packet.AddValue("Type ", (data >> 56) & 0xFF);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadUInt16("Slot Id");
+            else
+                packet.ReadByte("Slot Id");
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Globalization;
+﻿using System;
+using System.Globalization;
 using WowPacketParser.Enums;
 using WowPacketParser.Misc;
 using WowPacketParser.Parsing;
@@ -174,6 +175,63 @@ namespace WowPacketParserModule.V12_0_0_65390.Parsers
             CoreParsers.NpcHandler.UpdateLastGossipOptionActionMessage(packet.TimeSpan, (uint)menuId);
 
             packet.AddSniffData(StoreNameType.Gossip, menuId, guid.GetEntry().ToString(CultureInfo.InvariantCulture));
+        }
+
+        [Parser(Opcode.SMSG_TRAINER_LIST, ClientVersionBuild.V12_1_7_71138)]
+        public static void HandleServerTrainerList(Packet packet)
+        {
+            Trainer trainer = new Trainer();
+
+            WowGuid guid = packet.ReadPackedGuid128("TrainerGUID");
+            float? discount = CoreParsers.NpcHandler.GetFactionVendorDiscount(guid);
+
+            trainer.Type = packet.ReadByteE<TrainerType>("TrainerType");
+            trainer.Id = packet.ReadUInt32("TrainerID");
+
+            var count = packet.ReadUInt32("Spells");
+
+            for (var i = 0u; i < count; ++i)
+            {
+                TrainerSpell trainerSpell = new TrainerSpell
+                {
+                    TrainerId = trainer.Id,
+                    SpellId = packet.ReadUInt32<SpellId>("SpellID", i)
+                };
+
+                packet.ReadInt32E<TrainerSpellState>("Usable", i);
+                uint moneyCost = packet.ReadUInt32("MoneyCost", i);
+                uint moneyCostOriginal = moneyCost;
+
+                if (Settings.UseDBC && Settings.RecalcDiscount && discount != null)
+                {
+                    moneyCostOriginal = (uint)(Math.Round((moneyCost / discount.Value) / 5)) * 5;
+                    packet.WriteLine("[{0}] ReputationDiscount: {1}%", i, (int)(100 - (discount * 100)));
+                    packet.WriteLine("[{0}] MoneyCostOriginal: {1}", i, moneyCostOriginal);
+                    trainerSpell.FactionHelper = "MoneyCost recalculated";
+                }
+                else
+                {
+                    trainerSpell.FactionHelper = "No Faction found! MoneyCost not recalculated!";
+                }
+
+                trainerSpell.MoneyCost = moneyCostOriginal;
+                trainerSpell.ReqLevel = packet.ReadByte("ReqLevel", i);
+                trainerSpell.ReqSkillLine = packet.ReadUInt32("ReqSkillLine", i);
+                trainerSpell.ReqSkillRank = packet.ReadUInt32("ReqSkillRank", i);
+
+                trainerSpell.ReqAbility = new uint[3];
+                for (var j = 0; j < 3; ++j)
+                    trainerSpell.ReqAbility[j] = packet.ReadUInt32("ReqAbility", i, j);
+
+
+                Storage.TrainerSpells.Add(trainerSpell, packet.TimeSpan);
+            }
+            packet.ResetBitReader();
+            uint greetingLength = packet.ReadBits(11);
+            trainer.Greeting = packet.ReadWoWString("Greeting", greetingLength);
+
+            Storage.Trainers.Add(trainer, packet.TimeSpan);
+            CoreParsers.NpcHandler.AddToCreatureTrainers(trainer.Id, packet.TimeSpan);
         }
     }
 }

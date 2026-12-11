@@ -255,6 +255,9 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
             var hasBattlePetLevelMask = packet.ReadBit();
             packet.ReadBit("ContainsOwnerItem", index);
             packet.ReadBit("ContainsOnlyCollectedAppearances", index);
+            var hasSampleItem = false;
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                hasSampleItem = packet.ReadBit();
 
             if (hasMaxBattlePetQuality)
                 packet.ReadByte("MaxBattlePetQuality", index);
@@ -267,6 +270,9 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
 
             if (hasBattlePetLevelMask)
                 packet.ReadUInt32("BattlePetLevelMask", index);
+
+            if (hasSampleItem)
+                Substructures.ItemHandler.ReadItemInstance(packet, index, "SampleItem");
         }
 
         [Parser(Opcode.SMSG_AUCTION_LIST_BUCKETS_RESULT)]

@@ -18,7 +18,7 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
                 packet.ReadInt32("Type", i);
                 packet.ReadUInt64("Guid", i);
                 packet.ReadUInt32("SetID", i);
-                uint ignoreMask = packet.ReadUInt32("IgnoreMask");
+                uint ignoreMask = packet.ReadUInt32("IgnoreMask", i);
 
                 for (var j = 0; j < NumSlots; j++)
                 {
@@ -29,6 +29,9 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
 
                 for (var j = 0; j < 2; j++)
                     packet.ReadInt32("Enchants", i, j);
+
+                if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                    packet.ReadInt32("Enchants", i, 2);
 
                 if (ClientVersion.RemovedInVersion(ClientVersionBuild.V9_1_0_39185))
                 {

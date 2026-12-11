@@ -93,11 +93,14 @@ namespace WowPacketParserModule.V7_0_3_22248.Parsers
             {
                 bool ignore = (ignoreMask & (1 << i)) != 0;
                 packet.ReadPackedGuid128("Item Guid" + (ignore ? " (Ignored)" : ""), i);
-                packet.ReadUInt32("Appearance");
+                packet.ReadUInt32("Appearance", i);
             }
 
             for (var j = 0; j < 2; j++)
                 packet.ReadInt32("Enchants", j);
+
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadInt32("Enchants", 2);
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V9_0_1_36216))
             {

@@ -22,6 +22,7 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
             var hasTotalPrice = packet.ReadBit();
             var hasQuantity = packet.ReadBit();
             var hasQuoteDuration = packet.ReadBit();
+            var hasError = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) && packet.ReadBit();
             packet.ReadInt32("ItemID");
             packet.ReadUInt32("DesiredDelay");
 
@@ -38,6 +39,9 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
 
             if (hasQuoteDuration)
                 packet.ReadInt64("QuoteDuration");
+
+            if (hasError)
+                packet.ReadUInt32("Error");
         }
 
         [Parser(Opcode.CMSG_AUCTION_REMOVE_ITEM)]

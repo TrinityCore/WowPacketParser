@@ -69,12 +69,16 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
                     packet.ReadByteE<Race>("RaceID", i);
                 }
 
+                if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                    packet.ReadUInt64("DiscordUserID", i);
+
                 if (ClientVersion.AddedInVersion(ClientVersionBuild.V11_2_5_63506))
                     packet.ReadInt32("TimerunningSeasonID", i);
 
                 packet.ResetBitReader();
 
                 var nameLen = packet.ReadBits(6);
+                var surnameLen = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(9) : 0;
                 var noteLen = packet.ReadBits(8);
                 var officersNoteLen = packet.ReadBits(8);
 
@@ -86,6 +90,9 @@ namespace WowPacketParserModule.V9_0_1_36216.Parsers
                     Substructures.MythicPlusHandler.ReadDungeonScoreSummary(packet, i, "DungeonScoreSummary");
 
                 packet.ReadWoWString("Name", nameLen, i);
+                if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                    packet.ReadWoWString("Surname", surnameLen, i);
+
                 packet.ReadWoWString("Note", noteLen, i);
                 packet.ReadWoWString("OfficerNote", officersNoteLen, i);
             }

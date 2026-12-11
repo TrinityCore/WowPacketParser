@@ -1108,6 +1108,8 @@ namespace WowPacketParserModule.V6_0_2_19033.Parsers
             packet.ReadSByte("RespecType");
             packet.ReadUInt32("Cost");
             packet.ReadPackedGuid128("RespecMaster");
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+                packet.ReadInt32("Reason");
         }
 
         [Parser(Opcode.SMSG_SUPERCEDED_SPELLS)]

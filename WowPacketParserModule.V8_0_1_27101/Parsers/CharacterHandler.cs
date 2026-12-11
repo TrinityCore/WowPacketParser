@@ -105,14 +105,16 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
 
             packet.ResetBitReader();
             packet.ReadBit("IsDeleted", idx);
-            var bits15 = (int)packet.ReadBits(6);
+            var nameLength = (int)packet.ReadBits(6);
+            var surnameLength = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(9) : 0;
+            var unkLength = ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138) ? packet.ReadBits(9) : 0;
 
             var count = new int[5];
             for (var i = 0; i < 5; ++i)
                 count[i] = (int)packet.ReadBits(7);
 
             for (var i = 0; i < 5; ++i)
-                packet.ReadWoWString("Name Declined", count[i], i, idx);
+                packet.ReadWoWString("Name Declined", count[i], idx, i);
 
             packet.ReadPackedGuid128("AccountID", idx);
             packet.ReadPackedGuid128("BnetAccountID", idx);
@@ -132,7 +134,12 @@ namespace WowPacketParserModule.V8_0_1_27101.Parsers
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V10_2_7_54577))
                 packet.ReadInt32("TimerunningSeasonID", idx);
 
-            data.Name = packet.ReadWoWString("Name", bits15, idx);
+            data.Name = packet.ReadWoWString("Name", nameLength, idx);
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V12_1_7_71138))
+            {
+                packet.ReadWoWString("Surname", surnameLength, idx);
+                packet.ReadWoWString("Unknown1217", unkLength, idx);
+            }
 
             return data;
         }
