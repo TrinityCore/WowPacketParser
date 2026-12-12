@@ -735,6 +735,9 @@ namespace WowPacketParser.Misc
             new KeyValuePair<ClientVersionBuild, DateTime>(ClientVersionBuild.V12_1_7_71240, new DateTime(2026, 12, 02)),
             new KeyValuePair<ClientVersionBuild, DateTime>(ClientVersionBuild.V12_1_7_71263, new DateTime(2026, 12, 02, 23, 05, 00)),
             new KeyValuePair<ClientVersionBuild, DateTime>(ClientVersionBuild.V12_1_7_71319, new DateTime(2026, 12, 05)),
+            new KeyValuePair<ClientVersionBuild, DateTime>(ClientVersionBuild.V12_1_7_71368, new DateTime(2026, 12, 09)),
+            new KeyValuePair<ClientVersionBuild, DateTime>(ClientVersionBuild.V12_1_7_71401, new DateTime(2026, 12, 10)),
+            new KeyValuePair<ClientVersionBuild, DateTime>(ClientVersionBuild.V12_1_7_71423, new DateTime(2026, 12, 12)),
 
             // no classic info, pkt contain build in header
         };
@@ -1458,6 +1461,9 @@ namespace WowPacketParser.Misc
                 case ClientVersionBuild.V12_1_7_71240:
                 case ClientVersionBuild.V12_1_7_71263:
                 case ClientVersionBuild.V12_1_7_71319:
+                case ClientVersionBuild.V12_1_7_71368:
+                case ClientVersionBuild.V12_1_7_71401:
+                case ClientVersionBuild.V12_1_7_71423:
                     return ClientVersionBuild.V12_0_0_65390;
                 //Classic
                 case ClientVersionBuild.V1_13_2_31446:
