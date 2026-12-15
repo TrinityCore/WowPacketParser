@@ -3030,7 +3030,7 @@ namespace WowPacketParser.Parsing.Parsers
                         if (start != null)
                             distance += Vector3.GetDistance(start.Value, vec);
                         start = vec;
-                        if (monsterMove.Flags.HasFlag(SplineFlag.EnterCycle) || monsterMove.Flags.HasFlag(SplineFlag.Cyclic))
+                        if (monsterMove.Flags.HasFlag(UniversalSplineFlag.EnterCycle) || monsterMove.Flags.HasFlag(UniversalSplineFlag.Cyclic))
                             monsterMove.Points.Add(vec);
                         else
                             monsterMove.PackedPoints.Add(vec);
