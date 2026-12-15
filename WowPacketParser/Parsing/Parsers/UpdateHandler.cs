@@ -2942,7 +2942,7 @@ namespace WowPacketParser.Parsing.Parsers
                 PacketMonsterMove monsterMove = packet.Holder.MonsterMove = new();
                 moveInfo = MovementHandler.ReadMovementInfo(packet, guid, index);
                 monsterMove.Position = moveInfo.Position;
-                monsterMove.Mover = moveInfo.MoverGuid;
+                monsterMove.Mover = moveInfo.MoverGuid = guid;
                 var moveFlags = (MovementFlag)moveInfo.Flags;
 
                 var speeds = ClientVersion.AddedInVersion(ClientVersionBuild.V3_0_2_9056) ? 9 : 8;
