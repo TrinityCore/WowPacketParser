@@ -30,6 +30,7 @@ namespace WowPacketParser.DBC.Structures.Midnight
         public short WindSettingsID;
         public int ZmpFileDataID;
         public int WdtFileDataID;
+        public int OceanLiquidTypeID;
         public int NavigationMaxDistance;
         public int PreloadFileDataID;
         [Cardinality(3)]

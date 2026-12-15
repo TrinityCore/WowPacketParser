@@ -12,12 +12,13 @@ namespace WowPacketParser.DBC.Structures.Midnight
         public byte Material;
         public sbyte InventoryType;
         public byte SheatheType;
+        public int ItemPetFoodID;
         public sbyte SoundOverrideSubclassID;
         public int IconFileDataID;
         public uint ItemGroupSoundsID;
         public int ContentTuningID;
         public int ModifiedCraftingReagentItemID;
-        public byte Unknown1200;
+        public byte AmmoType;
         public int CraftingQualityID;
         public int ItemSquishEraID;
         public float RecraftReagentCountPercentage;

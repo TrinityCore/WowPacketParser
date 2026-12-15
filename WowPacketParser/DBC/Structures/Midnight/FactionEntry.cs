@@ -17,6 +17,7 @@ namespace WowPacketParser.DBC.Structures.Midnight
         public ushort ParagonFactionID;
         public int RenownFactionID;
         public int RenownCurrencyID;
+        public int RenownThresholdCurveID;
         [Cardinality(4)]
         public short[] ReputationClassMask = new short[4];
         [Cardinality(4)]

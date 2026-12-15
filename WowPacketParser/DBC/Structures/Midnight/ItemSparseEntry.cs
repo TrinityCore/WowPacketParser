@@ -81,5 +81,6 @@ namespace WowPacketParser.DBC.Structures.Midnight
         public sbyte RequiredLevel;
         public sbyte InventoryType;
         public sbyte OverallQualityID;
+        public byte AmmoType;
     }
 }

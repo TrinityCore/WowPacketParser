@@ -7,8 +7,10 @@ namespace WowPacketParser.DBC.Structures.Midnight
     {
         [Index(true)]
         public uint ID;
-        public int Unknown901_0;
-        public int Unknown901_1;
+        public int LevelMin;
+        public int LevelMax;
+        public int LevelDeltaMin;
+        public int LevelDeltaMax;
         public ushort FactionTemplateID;
         public int ContentTuningID;
         [Cardinality(9)]

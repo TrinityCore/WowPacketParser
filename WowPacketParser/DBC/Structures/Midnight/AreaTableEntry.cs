@@ -18,6 +18,7 @@ namespace WowPacketParser.DBC.Structures.Midnight
         public ushort UwAmbience;
         public ushort ZoneMusic;
         public ushort UwZoneMusic;
+        public sbyte ExplorationLevel;
         public ushort IntroSound;
         public uint UwIntroSound;
         public byte FactionGroupMask;
