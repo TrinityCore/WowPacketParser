@@ -83,11 +83,28 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32E<BarberShopResult>("Result");
         }
 
+        private static void ReadAppearance335(Packet packet)
+        {
+            packet.ReadByteE<Gender>("Gender");
+            packet.ReadByte("Skin");
+            packet.ReadByte("Hair Color");
+            packet.ReadByte("Hair Style");
+            packet.ReadByte("Facial Hair");
+            packet.ReadByte("Face");
+        }
+
         [Parser(Opcode.CMSG_CHAR_CUSTOMIZE)]
         public static void HandleClientCharCustomize(Packet packet)
         {
             packet.ReadGuid("GUID");
             packet.ReadCString("New Name");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                ReadAppearance335(packet);
+                return;
+            }
+
             packet.ReadByteE<Gender>("Gender");
             packet.ReadByte("Skin");
             packet.ReadByte("Face");
@@ -106,6 +123,12 @@ namespace WowPacketParser.Parsing.Parsers
             var name = packet.ReadCString("Name");
 
             StoreGetters.AddName(guid, name);
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                ReadAppearance335(packet);
+                return;
+            }
 
             packet.ReadByteE<Gender>("Gender");
             packet.ReadByte("Skin");
