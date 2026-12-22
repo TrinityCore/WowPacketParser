@@ -201,7 +201,10 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt32("Item Count", i);
                 packet.ReadInt32("Item Spell Charges", i);
                 //packet.ReadUInt32E<ItemProtoFlags>("Item Flags", i);
-                packet.ReadUInt32("Unk UInt32 1", i);
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadUInt32E<ItemFieldFlags>("Item Flags", i);
+                else
+                    packet.ReadUInt32("Unk UInt32 1", i);
                 packet.ReadGuid("Owner", i);
                 packet.ReadValue("Start Bid", AuctionSize, i);
                 packet.ReadValue("Out Bid", AuctionSize, i);
