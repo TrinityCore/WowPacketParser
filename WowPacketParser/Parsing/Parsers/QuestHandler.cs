@@ -1352,7 +1352,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             var questFailed = packet.Holder.QuestFailed = new();
             questFailed.QuestId = packet.ReadUInt32<QuestId>("Quest ID");
-            packet.ReadUInt32E<QuestReasonType>("Reason");
+            packet.ReadUInt32E<InventoryResult>("Reason");
         }
 
         [Parser(Opcode.SMSG_QUEST_GIVER_QUEST_COMPLETE, ClientVersionBuild.Zero, ClientVersionBuild.V4_0_6a_13623)]
