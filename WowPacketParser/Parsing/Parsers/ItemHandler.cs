@@ -175,17 +175,17 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ITEM_PUSH_RESULT)]
         public static void HandleItemPushResult(Packet packet)
         {
-            packet.ReadGuid("GUID");
-            packet.ReadUInt32("From NPC");
+            packet.ReadGuid("PlayerGUID");
+            packet.ReadUInt32("Pushed");
             packet.ReadUInt32("Created");
-            packet.ReadUInt32("Unk Uint32");
+            packet.ReadUInt32("DisplayText");
             packet.ReadByte("Slot");
-            packet.ReadInt32("Item Slot");
-            packet.ReadUInt32<ItemId>("Entry");
-            packet.ReadInt32("Suffix Factor");
-            packet.ReadInt32("Random Property ID");
-            packet.ReadUInt32("Count");
-            packet.ReadUInt32("Count of Items in inventory");
+            packet.ReadInt32("SlotInBag");
+            packet.ReadUInt32<ItemId>("ItemID");
+            packet.ReadInt32("RandomPropertiesSeed");
+            packet.ReadInt32("RandomPropertiesID");
+            packet.ReadUInt32("Quantity");
+            packet.ReadUInt32("QuantityInInventory");
         }
 
         [Parser(Opcode.SMSG_ITEM_ENCHANT_TIME_UPDATE)]
