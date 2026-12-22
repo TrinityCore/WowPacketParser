@@ -640,7 +640,10 @@ namespace WowPacketParser.Parsing.Parsers
 
             item.Material = packet.ReadInt32E<Material>("Material");
 
-            item.SheathType = packet.ReadInt32E<SheathType>("Sheath Type");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                item.SheathType = (SheathType)packet.ReadInt32E<SheathType335>("Sheath Type");
+            else
+                item.SheathType = packet.ReadInt32E<SheathType>("Sheath Type");
 
             item.RandomPropery = packet.ReadInt32("Random Property");
 
