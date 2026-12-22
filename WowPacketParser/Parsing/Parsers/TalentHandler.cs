@@ -53,9 +53,15 @@ namespace WowPacketParser.Parsing.Parsers
                         }
                         packet.AddValue("Item Enchantments", enchantName, (EquipmentSlotType)slot);
                     }
-                    packet.ReadUInt16("Unk UInt16", (EquipmentSlotType)slot);
+                    if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                        packet.ReadInt16("Random Property ID", (EquipmentSlotType)slot);
+                    else
+                        packet.ReadUInt16("Unk UInt16", (EquipmentSlotType)slot);
                     packet.ReadPackedGuid("Creator GUID", (EquipmentSlotType)slot);
-                    packet.ReadUInt32("Unk UInt32", (EquipmentSlotType)slot);
+                    if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                        packet.ReadUInt32("Random Property Seed", (EquipmentSlotType)slot);
+                    else
+                        packet.ReadUInt32("Unk UInt32", (EquipmentSlotType)slot);
                 }
                 ++slot;
                 slotMask >>= 1;
