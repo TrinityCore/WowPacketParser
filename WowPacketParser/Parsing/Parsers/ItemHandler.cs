@@ -206,11 +206,20 @@ namespace WowPacketParser.Parsing.Parsers
 
         [Parser(Opcode.CMSG_GET_ITEM_PURCHASE_DATA)]
         [Parser(Opcode.SMSG_READ_ITEM_RESULT_OK)]
-        [Parser(Opcode.SMSG_READ_ITEM_RESULT_FAILED)]
         [Parser(Opcode.CMSG_ITEM_PURCHASE_REFUND)]
         public static void HandleReadItem(Packet packet)
         {
             packet.ReadGuid("Item GUID");
+        }
+
+        [Parser(Opcode.SMSG_READ_ITEM_RESULT_FAILED)]
+        public static void HandleReadItemResultFailed(Packet packet)
+        {
+            packet.ReadGuid("Item");
+
+            var reason = packet.ReadByteE<ReadItemFailedReason>("Subcode");
+            if (reason == ReadItemFailedReason.Translating)
+                packet.ReadUInt32("Delay");
         }
 
         [Parser(Opcode.SMSG_ITEM_REFUND_INFO_RESPONSE, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_4_15595)]
