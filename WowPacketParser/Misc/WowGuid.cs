@@ -268,6 +268,8 @@ namespace WowPacketParser.Misc
                     return HighGuidTypeLegacy.Player;
                 case 0x400:
                     return HighGuidTypeLegacy.Item;
+                case 0xE00:
+                    return HighGuidTypeLegacy.ChatChannel;
                 default:
                     return highGUID;
             }

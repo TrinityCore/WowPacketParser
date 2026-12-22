@@ -67,6 +67,22 @@ namespace WowPacketParser.Tests.Misc
             Assert.That(HighGuidType.Null, Is.EqualTo(guid3.GetHighType()));
         }
 
+        [TestCase(0xE070000000001E76, HighGuidType.ChatChannel)]
+        [TestCase(0xE0D0000000002B88, HighGuidType.ChatChannel)]
+        [TestCase(0x1FE000000000AB7Cul, HighGuidType.Spell)]
+        [TestCase(0xFFFFFFFFFFFFFFFE, HighGuidType.Invalid)]
+        public void TestRareHighTypes335(ulong raw, HighGuidType type)
+        {
+            ClientVersion.SetVersion(ClientVersionBuild.V3_3_5a_12340);
+
+            var guid = new WowGuid64(raw);
+
+            Assert.That(guid.GetHighType(), Is.EqualTo(type));
+            Assert.That(guid.Low, Is.EqualTo(raw));
+            Assert.That(guid.HasEntry(), Is.False);
+            Assert.That(guid.ToString(), Does.Contain(raw.ToString("X8")));
+        }
+
         [Test]
         public void TestGetObjectType()
         {
