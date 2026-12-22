@@ -426,6 +426,13 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadSingle("Missile speed");
             if (ClientVersion.RemovedInVersion(ClientType.Cataclysm))
             {
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                {
+                    var hasMovement = packet.ReadBool("Has Movement Data");
+                    if (!hasMovement)
+                        return;
+                }
+
                 var opcode = packet.ReadInt32();
                 // None length is recieved, so we have to calculate the remaining bytes.
                 var remainingLength = packet.Length - packet.Position;
