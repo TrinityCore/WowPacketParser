@@ -1029,7 +1029,8 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleGuildDecline(Packet packet)
         {
             packet.ReadCString("Reason");
-            packet.ReadBool("Auto decline");
+            if (!ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadBool("Auto decline");
         }
 
         [Parser(Opcode.SMSG_PETITION_SHOW_LIST)]
