@@ -538,7 +538,7 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleRaidGroupOnly(Packet packet)
         {
             packet.ReadInt32("Time left");
-            packet.ReadInt32E<InstanceStatus>("Group Type Status?");
+            packet.ReadInt32E<RaidGroupReason>("Reason");
         }
 
         [Parser(Opcode.SMSG_REAL_GROUP_UPDATE)]
