@@ -423,6 +423,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadGuid("Vendor GUID");
             packet.ReadUInt32<ItemId>("Entry");
             packet.ReadUInt32("Slot");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadGuid("Bag GUID");
+                packet.ReadByte("Bag Slot");
+                packet.ReadUInt32("Count");
+                return;
+            }
+
             packet.ReadUInt32("Count");
             packet.ReadGuid("Bag GUID");
             packet.ReadByte("Bag Slot");
