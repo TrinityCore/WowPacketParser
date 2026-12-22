@@ -148,8 +148,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadValue("Diff", AuctionSize);
             packet.ReadGuid("Bidder GUID");
             packet.ReadUInt32<ItemId>("Item Entry");
-            packet.ReadUInt32("Unk UInt32 4");
-            packet.ReadSingle("Unk float 5");
+            packet.ReadInt32("RandomPropertiesID");
+            packet.ReadSingle("ProceedsMailDelay"); // seconds until the auction mail arrives
         }
 
         [Parser(Opcode.CMSG_AUCTION_LIST_BIDDER_ITEMS)]
