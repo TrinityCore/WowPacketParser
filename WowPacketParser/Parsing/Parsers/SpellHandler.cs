@@ -1149,8 +1149,7 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_DISMOUNT_RESULT)]
         public static void HandleDismountResult(Packet packet)
         {
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_4_15595)) // Don't know for previous.
-                packet.ReadInt32E<DismountResult>("Result");
+            packet.ReadInt32E<DismountResult>("Result");
         }
 
         [Parser(Opcode.CMSG_GET_MIRROR_IMAGE_DATA)]
