@@ -603,6 +603,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadCString("Text");
         }
 
+        [Parser(Opcode.CMSG_WORLD_TELEPORT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleWorldTeleport(Packet packet)
+        {
+            packet.ReadUInt32("Time");
+            packet.ReadInt32<MapId>("Map ID");
+            packet.ReadUInt64("Unk UInt64"); // always 0
+            packet.ReadVector4("Position");
+        }
+
         [Parser(Opcode.CMSG_WHO)]
         public static void HandleWhoRequest(Packet packet)
         {
