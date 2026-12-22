@@ -406,13 +406,15 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.CMSG_BUY_ITEM_IN_SLOT)]
         public static void HandleBuyItemInSlot(Packet packet)
         {
-            packet.ReadGuid("Vendor GUID");
-            packet.ReadUInt32<ItemId>("Entry");
-            packet.ReadUInt32("Slot");
-            packet.ReadUInt32("Count");
-            packet.ReadGuid("Bag GUID");
-            packet.ReadByte("Bag Slot");
-            packet.ReadByte("Count");
+            packet.ReadGuid("VendorGUID");
+            packet.ReadUInt32<ItemId>("ItemID");
+            packet.ReadUInt32("Muid");
+            packet.ReadGuid("ContainerGUID");
+            packet.ReadByte("Slot");
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_1_0_9767))
+                packet.ReadUInt32("Quantity");
+            else
+                packet.ReadByte("Quantity");
         }
 
         [Parser(Opcode.CMSG_AUTOSTORE_BANK_ITEM)]
