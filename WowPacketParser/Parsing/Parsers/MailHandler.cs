@@ -172,7 +172,10 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt64("GUID", i);
                 packet.ReadUInt32("Sender Id", i);
                 packet.ReadUInt32("Message type", i);
-                packet.ReadUInt32("Stationery", i);
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadUInt32E<MailStationery>("Stationery", i);
+                else
+                    packet.ReadUInt32("Stationery", i);
                 packet.ReadSingle("Time?", i);
             }
         }
