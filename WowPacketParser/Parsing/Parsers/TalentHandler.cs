@@ -36,7 +36,7 @@ namespace WowPacketParser.Parsing.Parsers
             {
                 if ((slotMask & 0x1) > 0)
                 {
-                    packet.ReadUInt32<ItemId>("Item Entry", (EquipmentSlotType)slot);
+                    packet.ReadUInt32<ItemId>("ItemID", (EquipmentSlotType)slot);
                     var enchantMask = packet.ReadUInt16();
                     if (enchantMask > 0)
                     {
@@ -51,11 +51,11 @@ namespace WowPacketParser.Parsing.Parsers
                             }
                             enchantMask >>= 1;
                         }
-                        packet.AddValue("Item Enchantments", enchantName, (EquipmentSlotType)slot);
+                        packet.AddValue("Enchants", enchantName, (EquipmentSlotType)slot);
                     }
-                    packet.ReadUInt16("Unk UInt16", (EquipmentSlotType)slot);
-                    packet.ReadPackedGuid("Creator GUID", (EquipmentSlotType)slot);
-                    packet.ReadUInt32("Unk UInt32", (EquipmentSlotType)slot);
+                    packet.ReadInt16("RandomPropertiesID", (EquipmentSlotType)slot);
+                    packet.ReadPackedGuid("CreatorGUID", (EquipmentSlotType)slot);
+                    packet.ReadUInt32("RandomPropertiesSeed", (EquipmentSlotType)slot);
                 }
                 ++slot;
                 slotMask >>= 1;
