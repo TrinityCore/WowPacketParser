@@ -439,6 +439,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadSByte("Destination Bag");
         }
 
+        [Parser(Opcode.CMSG_WRAP_ITEM, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleWrapItem(Packet packet)
+        {
+            packet.ReadSByte("Wrapping Paper Bag");
+            packet.ReadByte("Wrapping Paper Slot");
+            packet.ReadSByte("Bag");
+            packet.ReadByte("Slot");
+        }
+
         [Parser(Opcode.CMSG_SPLIT_ITEM)]
         public static void HandleSplitItem(Packet packet)
         {
