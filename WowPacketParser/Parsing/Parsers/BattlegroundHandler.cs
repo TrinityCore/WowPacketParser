@@ -412,8 +412,11 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_REPORT_PVP_AFK_RESULT)]
         public static void HandleReportPvPAFKResult(Packet packet)
         {
-            // First three bytes = result, 5 -> enabled, else except 6 -> disabled
-            packet.ReadByte("Unk byte");
+            // Only the first byte is the result, the client reads the rest but does not use it
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadByteE<ReportPvPAFKResult>("Result");
+            else
+                packet.ReadByte("Unk byte");
             packet.ReadByte("Unk byte");
             packet.ReadByte("Unk byte");
             packet.ReadGuid("Unk guid");
