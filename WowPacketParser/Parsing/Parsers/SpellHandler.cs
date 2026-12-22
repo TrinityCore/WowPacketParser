@@ -1269,7 +1269,10 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleSpellCooldown(Packet packet)
         {
             var guid = packet.ReadGuid("GUID");
-            packet.ReadByte("Unk mask");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadByteE<SpellCooldownFlag>("Flags");
+            else
+                packet.ReadByte("Unk mask");
             while (packet.CanRead())
             {
                 var spellId = packet.ReadUInt32<SpellId>("Spell ID");
