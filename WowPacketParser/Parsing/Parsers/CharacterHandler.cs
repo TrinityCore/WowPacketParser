@@ -126,6 +126,13 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadCString("Declined Name", i);
         }
 
+        [Parser(Opcode.SMSG_SET_PLAYER_DECLINED_NAMES_RESULT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleSetPlayerDeclinedNamesResult(Packet packet)
+        {
+            if (packet.ReadUInt32("Result") == 0) // any other value is a generic error
+                packet.ReadGuid("GUID");
+        }
+
         [Parser(Opcode.CMSG_CHAR_CUSTOMIZE)]
         public static void HandleClientCharCustomize(Packet packet)
         {
