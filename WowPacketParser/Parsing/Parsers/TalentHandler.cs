@@ -203,6 +203,12 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadUInt32("Rank");
         }
 
+        [Parser(Opcode.CMSG_REMOVE_GLYPH, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleRemoveGlyph(Packet packet)
+        {
+            packet.ReadUInt32("Glyph Slot");
+        }
+
         [Parser(Opcode.CMSG_LEARN_TALENTS)] // 5.1.0
         public static void HandleLearnTalents(Packet packet)
         {
