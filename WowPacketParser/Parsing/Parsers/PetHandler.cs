@@ -226,7 +226,7 @@ namespace WowPacketParser.Parsing.Parsers
                         packet.ReadInt32<SpellId>("SpellID");
                     break;
                 case PetFeedback.CantAttackTarget:
-                    if (ClientVersion.AddedInVersion(ClientType.Cataclysm))
+                    if (ClientVersion.AddedInVersion(ClientType.Cataclysm) || (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164) && packet.CanRead()))
                         packet.ReadInt32<SpellId>("SpellID");    // sub_8ADA60 2nd parameter is SpellID, check sub_8B22C0
                     break;
             }
