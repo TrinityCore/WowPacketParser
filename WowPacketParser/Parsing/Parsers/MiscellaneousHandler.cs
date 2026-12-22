@@ -838,7 +838,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Summoner GUID");
             packet.ReadInt32<AreaId>("Area ID");
-            packet.ReadTime("Summon Confirm Time");
+            packet.ReadInt32("Summon Confirm Time");
         }
 
         [Parser(Opcode.CMSG_SUMMON_RESPONSE)]
