@@ -720,8 +720,8 @@ namespace WowPacketParser.Parsing.Parsers
                     questPoi.MapID = (int)packet.ReadUInt32<MapId>("Map Id", i);
                     questPoi.WorldMapAreaId = (int)packet.ReadUInt32("World Map Area ID", i, j);
                     questPoi.Floor = (int)packet.ReadUInt32("Floor Id", i, j);
-                    questPoi.Priority = (int)packet.ReadUInt32("Unk Int32 2", i, j);
-                    questPoi.Flags = (int)packet.ReadUInt32("Unk Int32 3", i, j);
+                    questPoi.Priority = (int)packet.ReadUInt32(ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164) ? "Priority" : "Unk Int32 2", i, j);
+                    questPoi.Flags = (int)packet.ReadUInt32(ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164) ? "Flags" : "Unk Int32 3", i, j);
 
                     if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_0_5_16048))
                     {
