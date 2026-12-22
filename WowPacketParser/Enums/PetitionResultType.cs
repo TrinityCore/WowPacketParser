@@ -7,6 +7,9 @@ namespace WowPacketParser.Enums
         AlreadyInGuild     = 2,
         CantSignOwn        = 3,
         NeedMoreSignatures = 4,
-        Unk5               = 5
+        NotSameServer      = 5,
+        PetitionFull       = 8,
+        AlreadySignedOther = 10,
+        RestrictedAccount  = 11
     }
 }
