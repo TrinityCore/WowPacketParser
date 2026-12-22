@@ -398,10 +398,8 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_BUY_FAILED)]
         public static void HandleBuyFailed(Packet packet)
         {
-            packet.ReadGuid("Vendor GUID");
-            packet.ReadUInt32<ItemId>("Entry");
-            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545))
-                packet.ReadInt32("Param");
+            packet.ReadGuid("VendorGUID");
+            packet.ReadUInt32("Muid");
             packet.ReadByteE<BuyResult>("Result");
         }
 
