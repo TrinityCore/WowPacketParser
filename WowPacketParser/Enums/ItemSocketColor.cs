@@ -1,5 +1,8 @@
+using System;
+
 namespace WowPacketParser.Enums
 {
+    [Flags]
     public enum ItemSocketColor : byte
     {
         None   = 0,
