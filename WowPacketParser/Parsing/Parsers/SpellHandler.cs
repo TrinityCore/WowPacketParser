@@ -1147,6 +1147,7 @@ namespace WowPacketParser.Parsing.Parsers
 
         [Parser(Opcode.SMSG_BREAK_TARGET)]
         [Parser(Opcode.SMSG_DISMOUNT)]
+        [Parser(Opcode.SMSG_FORCE_DISPLAY_UPDATE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleDismount(Packet packet)
         {
             packet.ReadPackedGuid("GUID");
