@@ -2,8 +2,11 @@ namespace WowPacketParser.Enums
 {
     public enum GMTicketResponse
     {
-        Failure = 1,
-        Success = 2,
-        Deleted = 9
+        AlreadyExists = 1,
+        Created       = 2,
+        CreateError   = 3,
+        Updated       = 4,
+        UpdateError   = 5,
+        Deleted       = 9
     }
 }
