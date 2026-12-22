@@ -11,7 +11,7 @@ namespace WowPacketParser.Enums
         NotAllowedWhileQueuedForArena    = -6,
         TeamHasLeftArenaQueue            = -7,
         NotAllowedInBattleground         = -8,
-        Unknown9                         = -9,
+        JoinXpGain                       = -9,
         PlayersNotInSameRangeIndex       = -10,
         CouldntJoinQueueInTime           = -11,
         JoinFailedAsGroup                = -12,
