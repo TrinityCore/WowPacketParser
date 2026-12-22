@@ -1163,7 +1163,7 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_DISMOUNT_RESULT)]
         public static void HandleDismountResult(Packet packet)
         {
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_4_15595)) // Don't know for previous.
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_4_15595) || ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)) // Don't know for others.
                 packet.ReadInt32E<DismountResult>("Result");
         }
 
