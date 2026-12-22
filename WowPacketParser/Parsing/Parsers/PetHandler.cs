@@ -329,5 +329,12 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadByte("Stable Result");
         }
+
+        [Parser(Opcode.CMSG_STABLE_PET, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_BUY_STABLE_SLOT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleStablePet(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+        }
     }
 }
