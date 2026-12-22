@@ -158,8 +158,8 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadByte("Trader");
             packet.ReadUInt32("Trade Id");
-            packet.ReadUInt32("Unk Slot 1");
-            packet.ReadUInt32("Unk Slot 2");
+            packet.ReadUInt32("ClientStateIndex");
+            packet.ReadUInt32("CurrentStateIndex");
             packet.ReadUInt32("Gold");
             packet.ReadInt32<SpellId>("Spell ID");
 
