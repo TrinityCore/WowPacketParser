@@ -188,7 +188,7 @@ namespace WowPacketParser.Parsing.Parsers
             var error = packet.ReadUInt32E<MailErrorType>("Mail Error");
             if (error == MailErrorType.Equip)
                 packet.ReadUInt32("Equip Error");
-            else if (action == MailActionType.AttachmentExpired)
+            else if (action == MailActionType.ItemTaken)
             {
                 packet.ReadUInt32("Item Low GUID");
                 packet.ReadUInt32("Item count");
