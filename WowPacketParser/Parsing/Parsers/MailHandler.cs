@@ -202,7 +202,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadCString("Receiver");
             packet.ReadCString("Subject");
             packet.ReadCString("Body");
-            packet.ReadUInt32("Stationery?");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32E<MailStationery>("Stationery");
+            else
+                packet.ReadUInt32("Stationery?");
             packet.ReadUInt32("Unk Uint32");
             var items = packet.ReadByte("Item Count");
             for (var i = 0; i < items; ++i)
