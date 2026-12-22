@@ -344,5 +344,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadGuid("GUID");
             packet.ReadInt32("Pet Number");
         }
+
+        [Parser(Opcode.SMSG_PET_NAME_INVALID, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandlePetNameInvalid(Packet packet)
+        {
+            packet.ReadUInt32E<PetNameInvalidReason>("Reason");
+            packet.ReadCString("Name");
+            if (packet.ReadBool("Has Declined Names"))
+                for (var i = 0; i < 5; ++i)
+                    packet.ReadCString("Declined Name", i);
+        }
     }
 }
