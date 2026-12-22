@@ -336,5 +336,13 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("GUID");
         }
+
+        [Parser(Opcode.CMSG_UNSTABLE_PET, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_STABLE_SWAP_PET, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleUnstablePet(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+            packet.ReadInt32("Pet Number");
+        }
     }
 }
