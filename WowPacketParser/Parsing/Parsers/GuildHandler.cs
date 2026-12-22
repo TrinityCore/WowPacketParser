@@ -149,7 +149,7 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadInt32<ZoneId>("Zone Id", i);
 
                 if (!online)
-                    packet.ReadUInt32("Last Online", i);
+                    packet.ReadSingle("Last Online", i);
 
                 packet.ReadCString("Public Note", i);
                 packet.ReadCString("Officer Note", i);
