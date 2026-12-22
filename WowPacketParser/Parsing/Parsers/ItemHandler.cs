@@ -178,7 +178,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadGuid("GUID");
             packet.ReadUInt32("From NPC");
             packet.ReadUInt32("Created");
-            packet.ReadUInt32("Unk Uint32");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32("Show Chat Message");
+            else
+                packet.ReadUInt32("Unk Uint32");
             packet.ReadByte("Slot");
             packet.ReadInt32("Item Slot");
             packet.ReadUInt32<ItemId>("Entry");
