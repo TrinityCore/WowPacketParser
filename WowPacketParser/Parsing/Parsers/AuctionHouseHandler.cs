@@ -137,7 +137,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadValue("Bid", AuctionSize);
             packet.ReadValue("Diff", AuctionSize);
             packet.ReadUInt32<ItemId>("Item Entry");
-            packet.ReadUInt32("Unk UInt32 1");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadInt32("Item Random Property ID");
+            else
+                packet.ReadUInt32("Unk UInt32 1");
         }
 
         [Parser(Opcode.SMSG_AUCTION_OWNER_NOTIFICATION)]
