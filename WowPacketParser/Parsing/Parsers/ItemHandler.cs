@@ -269,11 +269,23 @@ namespace WowPacketParser.Parsing.Parsers
             packet.WriteGuid("Item Guid", guid);
         }
 
-        [Parser(Opcode.SMSG_ITEM_PURCHASE_REFUND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_2_2_14545)]
+        [Parser(Opcode.SMSG_ITEM_PURCHASE_REFUND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleItemRefundResult(Packet packet)
         {
-            packet.ReadGuid("Item Guid");
-            packet.ReadInt32("Error ID");
+            packet.ReadGuid("ItemGUID");
+
+            var error = packet.ReadInt32E<ItemPurchaseRefundResult>("Result");
+            if (error != ItemPurchaseRefundResult.Ok)
+                return;
+
+            packet.ReadUInt32("Money");
+            packet.ReadUInt32("HonorPoints");
+            packet.ReadUInt32("ArenaPoints");
+            for (var i = 0; i < 5; ++i)
+            {
+                packet.ReadInt32<ItemId>("ItemID", "Items", i);
+                packet.ReadInt32("ItemCount", "Items", i);
+            }
         }
 
         [Parser(Opcode.SMSG_ITEM_PURCHASE_REFUND_RESULT, ClientVersionBuild.V4_2_2_14545, ClientVersionBuild.V4_3_0_15005)]
