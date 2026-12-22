@@ -698,8 +698,8 @@ namespace WowPacketParser.Parsing.Parsers
                 if (flags2.HasAnyFlag(LfgUpdateFlag.Area))
                     packet.ReadInt32<AreaId>("Area ID", i);
 
-                if (flags2.HasAnyFlag(LfgUpdateFlag.Unknown7))
-                    packet.ReadBool("Unknown byte", i);
+                if (flags2.HasAnyFlag(LfgUpdateFlag.Status))
+                    packet.ReadBool("Status", i);
 
                 if (!flags2.HasAnyFlag(LfgUpdateFlag.Binded))
                     continue;
