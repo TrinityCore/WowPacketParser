@@ -1203,6 +1203,7 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_NEW_WORLD_ABORT)]
         [Parser(Opcode.CMSG_ROLE_POLL_BEGIN)]
         [Parser(Opcode.CMSG_UPDATE_VAS_PURCHASE_STATES)]
+        [Parser(Opcode.CMSG_OPENING_CINEMATIC, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleZeroLengthPackets(Packet packet)
         {
         }
