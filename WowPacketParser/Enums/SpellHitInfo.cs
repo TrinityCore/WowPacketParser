@@ -21,8 +21,8 @@ namespace WowPacketParser.Enums
         HITINFO_UNK11          = 0x00000800,
         HITINFO_UNK12          = 0x00001000,
         HITINFO_BLOCK          = 0x00002000,
-        HITINFO_UNK14          = 0x00004000, // set only if meleespellid is present//  no world text when victim is hit for 0 dmg(HideWorldTextForNoDamage?)
-        HITINFO_UNK15          = 0x00008000, // player victim?// something related to blod sprut visual (BloodSpurtInBack?)
+        HITINFO_NO_COMBAT_TEXT = 0x00004000, // set only if meleespellid is present, no world text when victim is hit for 0 dmg
+        HITINFO_LARGE_BLOOD_SPURT = 0x00008000, // uses the large blood spurt of UnitBlood.dbc instead of the small one
         HITINFO_GLANCING       = 0x00010000,
         HITINFO_CRUSHING       = 0x00020000,
         HITINFO_NO_ANIMATION   = 0x00040000, // set always for melee spells and when no hit animation should be displayed
