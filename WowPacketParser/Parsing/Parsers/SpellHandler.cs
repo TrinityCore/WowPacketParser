@@ -44,7 +44,7 @@ namespace WowPacketParser.Parsing.Parsers
             var count = packet.ReadUInt32("Count");
             for (var i = 0; i < count; ++i)
             {
-                packet.ReadByte("Rune Type");
+                packet.ReadByteE<RuneType>("Rune Type");
                 packet.ReadByte("Cooldown Time");
             }
         }
@@ -53,7 +53,7 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleConvertRune(Packet packet)
         {
             packet.ReadByte("Index");
-            packet.ReadByte("New Rune Type");
+            packet.ReadByteE<RuneType>("New Rune Type");
         }
 
         [Parser(Opcode.SMSG_ADD_RUNE_POWER)]
