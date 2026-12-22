@@ -159,6 +159,21 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadVector3("Position");
         }
 
+        private static void ReadPetActionButtonType(Packet packet, params object[] indexes)
+        {
+            if (!ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadByteE<ActionButtonType>("Type", indexes);
+                return;
+            }
+
+            // the client only uses the low 6 bits as type, the other two hold the state of the button
+            var value = packet.ReadByte();
+            var type = value & 0x3F;
+            packet.AddValue("Type", $"{type} ({(PetActionButtonType)type})", indexes);
+            packet.AddValue("Type State", value & 0xC0, indexes);
+        }
+
         [Parser(Opcode.CMSG_PET_SET_ACTION)]
         public static void HandlePetSetAction(Packet packet)
         {
@@ -169,7 +184,7 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt32("Position", i);
                 var action = (uint)packet.ReadUInt16() + (packet.ReadByte() << 16);
                 packet.AddValue("Action", action, i);
-                packet.ReadByteE<ActionButtonType>("Type", i++);
+                ReadPetActionButtonType(packet, i++);
             }
         }
 
@@ -179,7 +194,7 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadGuid("GUID");
             var action = (uint)packet.ReadUInt16() + (packet.ReadByte() << 16);
             packet.AddValue("Action", action);
-            packet.ReadByteE<ActionButtonType>("Type");
+            ReadPetActionButtonType(packet);
             packet.ReadGuid("GUID");
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_0_6_13596))
                 packet.ReadVector3("Position");
