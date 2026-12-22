@@ -103,6 +103,20 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByteE<Race>("Race");
         }
 
+        [Parser(Opcode.SMSG_CHAR_FACTION_CHANGE_RESULT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleCharFactionChangeResult(Packet packet)
+        {
+            if (packet.ReadByteE<ResponseCode>("Response") != ResponseCode.RESPONSE_SUCCESS)
+                return;
+
+            var guid = packet.ReadGuid("GUID");
+            var name = packet.ReadCString("Name");
+            StoreGetters.AddName(guid, name);
+
+            ReadAppearance335(packet);
+            packet.ReadByteE<Race>("Race");
+        }
+
         [Parser(Opcode.CMSG_CHAR_CUSTOMIZE)]
         public static void HandleClientCharCustomize(Packet packet)
         {
