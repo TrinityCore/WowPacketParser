@@ -93,6 +93,16 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByte("Face");
         }
 
+        [Parser(Opcode.CMSG_CHAR_RACE_CHANGE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAR_FACTION_CHANGE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleCharRaceOrFactionChange(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+            packet.ReadCString("New Name");
+            ReadAppearance335(packet);
+            packet.ReadByteE<Race>("Race");
+        }
+
         [Parser(Opcode.CMSG_CHAR_CUSTOMIZE)]
         public static void HandleClientCharCustomize(Packet packet)
         {
