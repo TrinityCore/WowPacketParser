@@ -66,13 +66,13 @@ namespace WowPacketParser.Parsing.Parsers
                     packet.ReadUInt32("Trade Id");
                     break;
                 case TradeStatus.CloseWindow:
-                    packet.ReadUInt32("Unk UInt32 1");
-                    packet.ReadByte("Unk Byte");
-                    packet.ReadUInt32("Unk UInt32 2");
+                    packet.ReadUInt32E<InventoryResult>("BagResult");
+                    packet.ReadBool("FailureForYou");
+                    packet.ReadUInt32<ItemId>("ItemID");
                     break;
                 case TradeStatus.OnlyConjured:
                 case TradeStatus.NotEligible:
-                    packet.ReadByte("Unk Byte");
+                    packet.ReadByte("TradeSlot");
                     break;
             }
         }
