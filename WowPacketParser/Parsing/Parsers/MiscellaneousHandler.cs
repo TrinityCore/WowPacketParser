@@ -843,7 +843,10 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Summoner GUID");
             packet.ReadInt32<AreaId>("Area ID");
-            packet.ReadTime("Summon Confirm Time");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadInt32("Summon Confirm Time (ms)");
+            else
+                packet.ReadTime("Summon Confirm Time");
         }
 
         [Parser(Opcode.CMSG_SUMMON_RESPONSE)]
