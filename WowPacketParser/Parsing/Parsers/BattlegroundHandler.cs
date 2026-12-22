@@ -827,10 +827,16 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ARENA_TEAM_COMMAND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_0_6a_13623)]
         public static void HandleArenaTeamCommandResult(Packet packet)
         {
-            packet.ReadUInt32("Action"); // FIXME: Use enum
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32E<ArenaTeamCommandType>("Action");
+            else
+                packet.ReadUInt32("Action"); // FIXME: Use enum
             packet.ReadCString("Team Name");
             packet.ReadCString("Player Name");
-            packet.ReadUInt32("ErrorId"); // FIXME: Use enum
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32E<ArenaCommandResult>("ErrorId");
+            else
+                packet.ReadUInt32("ErrorId"); // FIXME: Use enum
         }
 
         [Parser(Opcode.SMSG_ARENA_TEAM_COMMAND_RESULT, ClientVersionBuild.V4_0_6a_13623, ClientVersionBuild.V4_3_4_15595)]
