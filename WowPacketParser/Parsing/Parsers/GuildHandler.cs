@@ -1002,7 +1002,8 @@ namespace WowPacketParser.Parsing.Parsers
                     {
                         if (type == GuildBankEventLogType.DepositMoney ||
                             type == GuildBankEventLogType.WithdrawMoney ||
-                            type == GuildBankEventLogType.RepairMoney)
+                            type == GuildBankEventLogType.RepairMoney ||
+                            (type == GuildBankEventLogType.WithdrawMoneyForTab && ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)))
                             packet.ReadUInt32("Money", i);
                         else
                         {
