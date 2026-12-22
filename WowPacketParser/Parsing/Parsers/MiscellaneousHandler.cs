@@ -139,7 +139,7 @@ namespace WowPacketParser.Parsing.Parsers
             {
                 packet.Opcode = packet.ReadUInt16();
 
-                Handler.Parse(packet, true);
+                Handler.Parse(packet, true, true);
                 packet.WriteLine();
             }
             packet.WriteLine("}");
