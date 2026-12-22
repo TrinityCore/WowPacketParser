@@ -11,8 +11,5 @@ namespace WowPacketParser.Enums
        CommerceAuction          = 7,                        // wow token auction
        Auction_2                = 8,
        ArtisansConsortium       = 9,                        // crafting orders
-
-       // legacy, unknown when it was removed
-       Item                     = 5,
     }
 }
