@@ -441,7 +441,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             WeatherState state = packet.ReadInt32E<WeatherState>("State");
             float grade = packet.ReadSingle("Grade");
-            byte unk = packet.ReadByte("Unk Byte"); // Type
+            byte unk = packet.ReadByte("Abrupt");
 
             Storage.WeatherUpdates.Add(new WeatherUpdate
             {
