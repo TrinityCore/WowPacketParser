@@ -591,6 +591,12 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32("Unk int32 4");
         }
 
+        [Parser(Opcode.CMSG_WHO_IS, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleWhoIsRequest(Packet packet)
+        {
+            packet.ReadCString("Character Name");
+        }
+
         [Parser(Opcode.CMSG_WHO)]
         public static void HandleWhoRequest(Packet packet)
         {
