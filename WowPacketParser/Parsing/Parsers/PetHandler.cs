@@ -213,17 +213,8 @@ namespace WowPacketParser.Parsing.Parsers
         {
             var state = packet.ReadByteE<PetFeedback>("Response");
 
-            switch (state)
-            {
-                case PetFeedback.NothingToAttack:
-                    if (ClientVersion.AddedInVersion(ClientType.Cataclysm) || packet.CanRead())
-                        packet.ReadInt32<SpellId>("SpellID");
-                    break;
-                case PetFeedback.CantAttackTarget:
-                    if (ClientVersion.AddedInVersion(ClientType.Cataclysm))
-                        packet.ReadInt32<SpellId>("SpellID");    // sub_8ADA60 2nd parameter is SpellID, check sub_8B22C0
-                    break;
-            }
+            if ((state == PetFeedback.NothingToAttack || state == PetFeedback.CantAttackTarget) && packet.CanRead())
+                packet.ReadInt32<SpellId>("SpellID");
         }
 
         [Parser(Opcode.CMSG_PET_STOP_ATTACK)]
