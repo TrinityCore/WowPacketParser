@@ -12,7 +12,7 @@ namespace WowPacketParser.Enums
         Guid          = 0x08,
         Roles         = 0x10,
         Area          = 0x20,
-        Unknown7      = 0x40,
+        Status        = 0x40,
         Binded        = 0x80
     }
 }
