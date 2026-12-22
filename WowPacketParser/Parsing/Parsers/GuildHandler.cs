@@ -1020,6 +1020,12 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadBool("Auto decline");
         }
 
+        [Parser(Opcode.CMSG_PETITION_SHOW_LIST, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandlePetitionShowListClient(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+        }
+
         [Parser(Opcode.SMSG_PETITION_SHOW_LIST)]
         public static void HandlePetitionShowList(Packet packet)
         {
