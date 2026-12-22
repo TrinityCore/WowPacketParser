@@ -159,6 +159,13 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.CMSG_CHAT_CHANNEL_BAN)] // 4.3.4
         public static void HandleChannelBan(Packet packet)
         {
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadCString("Channel");
+                packet.ReadCString("Player to ban");
+                return;
+            }
+
             var channelLength = packet.ReadBits(8);
             var nameLength = packet.ReadBits(7);
             packet.ReadWoWString("Channel", channelLength);
