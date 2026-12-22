@@ -189,8 +189,7 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt32("Item Suffix", i);
                 packet.ReadUInt32("Item Count", i);
                 packet.ReadInt32("Item Spell Charges", i);
-                //packet.ReadUInt32E<ItemProtoFlags>("Item Flags", i);
-                packet.ReadUInt32("Unk UInt32 1", i);
+                packet.ReadUInt32E<ItemFieldFlags>("Flags", i);
                 packet.ReadGuid("Owner", i);
                 packet.ReadValue("Start Bid", AuctionSize, i);
                 packet.ReadValue("Out Bid", AuctionSize, i);
