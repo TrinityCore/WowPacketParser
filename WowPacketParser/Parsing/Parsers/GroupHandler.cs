@@ -423,14 +423,14 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_GROUP_INVITE, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_4_15595)]
         public static void HandleGroupInviteResponse(Packet packet)
         {
-            packet.ReadBool("invited/already in group flag?");
-            packet.ReadCString("Name");
-            packet.ReadInt32("Unk Int32 1");
+            packet.ReadBool("CanAccept");
+            packet.ReadCString("InviterName");
+            packet.ReadInt32("ProposedRoles");
             var count = packet.ReadByte("Count");
             for (var i = 0; i < count; ++i)
-                packet.ReadUInt32("Unk Uint32", i);
+                packet.ReadUInt32("LfgSlots", i);
 
-            packet.ReadInt32("Unk Int32 2");
+            packet.ReadInt32("LfgCompletedMask");
         }
 
         [Parser(Opcode.SMSG_GROUP_INVITE, ClientVersionBuild.V4_3_4_15595)]
