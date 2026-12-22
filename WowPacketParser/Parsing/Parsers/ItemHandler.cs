@@ -412,7 +412,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Vendor GUID");
             packet.ReadUInt32<ItemId>("Entry");
-            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545))
+            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545) && !ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
                 packet.ReadInt32("Param");
             packet.ReadByteE<BuyResult>("Result");
         }
