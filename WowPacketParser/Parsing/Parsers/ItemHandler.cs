@@ -424,6 +424,13 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByte("Destination Slot");
         }
 
+        [Parser(Opcode.CMSG_AUTO_EQUIP_ITEM_SLOT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleAutoEquipItemSlot(Packet packet)
+        {
+            packet.ReadGuid("Item GUID");
+            packet.ReadByte("Destination Slot");
+        }
+
         [Parser(Opcode.CMSG_SPLIT_ITEM)]
         public static void HandleSplitItem(Packet packet)
         {
