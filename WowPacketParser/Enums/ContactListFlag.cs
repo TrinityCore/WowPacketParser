@@ -5,9 +5,9 @@ namespace WowPacketParser.Enums
     [Flags]
     public enum ContactListFlag
     {
-        None     = 0x00,
-        Unknown1 = 0x01,
-        Unknown2 = 0x02,
-        Unknown3 = 0x04
+        None    = 0x00,
+        Friends = 0x01,
+        Ignored = 0x02,
+        Muted   = 0x04
     }
 }
