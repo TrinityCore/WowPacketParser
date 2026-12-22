@@ -66,13 +66,25 @@ namespace WowPacketParser.Parsing.Parsers
                     packet.ReadUInt32("Trade Id");
                     break;
                 case TradeStatus.CloseWindow:
+                    if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    {
+                        packet.ReadUInt32E<InventoryResult>("Inventory Result");
+                        // non-zero selects the message about the trade partner, except for BagFull, where it selects the one about the player
+                        packet.ReadBool("Is Target Result");
+                        packet.ReadUInt32<ItemId>("Item Entry"); // only used by ItemMaxLimitCategoryCountExceeded
+                        break;
+                    }
+
                     packet.ReadUInt32("Unk UInt32 1");
                     packet.ReadByte("Unk Byte");
                     packet.ReadUInt32("Unk UInt32 2");
                     break;
                 case TradeStatus.OnlyConjured:
                 case TradeStatus.NotEligible:
-                    packet.ReadByte("Unk Byte");
+                    if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                        packet.ReadByte("Trade Slot");
+                    else
+                        packet.ReadByte("Unk Byte");
                     break;
             }
         }
