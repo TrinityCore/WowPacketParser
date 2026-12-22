@@ -279,6 +279,24 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleItemRefundResult(Packet packet)
         {
             packet.ReadGuid("Item Guid");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                var error = packet.ReadInt32E<ItemPurchaseRefundResult>("Error ID");
+                if (error != ItemPurchaseRefundResult.Ok)
+                    return;
+
+                packet.ReadUInt32("Money Cost");
+                packet.ReadUInt32("Honor Cost");
+                packet.ReadUInt32("Arena Cost");
+                for (var i = 0; i < 5; ++i)
+                {
+                    packet.ReadUInt32<ItemId>("Extended Cost Entry", i);
+                    packet.ReadUInt32("Extended Cost Count", i);
+                }
+                return;
+            }
+
             packet.ReadInt32("Error ID");
         }
 
