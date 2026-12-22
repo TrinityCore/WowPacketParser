@@ -170,8 +170,16 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadByte("Trader");
             packet.ReadUInt32("Trade Id");
-            packet.ReadUInt32("Unk Slot 1");
-            packet.ReadUInt32("Unk Slot 2");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadUInt32("Client State Index");
+                packet.ReadUInt32("Current State Index");
+            }
+            else
+            {
+                packet.ReadUInt32("Unk Slot 1");
+                packet.ReadUInt32("Unk Slot 2");
+            }
             packet.ReadUInt32("Gold");
             packet.ReadInt32<SpellId>("Spell ID");
 
