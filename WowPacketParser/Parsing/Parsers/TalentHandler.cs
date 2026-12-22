@@ -195,6 +195,14 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadUInt32("Rank");
         }
 
+        [Parser(Opcode.CMSG_PET_LEARN_TALENT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandlePetLearnTalent(Packet packet)
+        {
+            packet.ReadGuid("Pet GUID");
+            packet.ReadUInt32("Talent ID");
+            packet.ReadUInt32("Rank");
+        }
+
         [Parser(Opcode.CMSG_LEARN_TALENTS)] // 5.1.0
         public static void HandleLearnTalents(Packet packet)
         {
@@ -218,7 +226,6 @@ namespace WowPacketParser.Parsing.Parsers
 
         //[Parser(Opcode.CMSG_UNLEARN_TALENTS)]
 
-        //[Parser(Opcode.CMSG_PET_LEARN_TALENT)]
         //[Parser(Opcode.CMSG_PET_UNLEARN_TALENTS)]
         //[Parser(Opcode.CMSG_SET_ACTIVE_TALENT_GROUP_OBSOLETE)]
         //[Parser(Opcode.CMSG_SET_PRIMARY_TALENT_TREE)] 4.0.6a
