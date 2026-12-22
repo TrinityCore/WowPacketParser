@@ -149,7 +149,12 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadInt32<ZoneId>("Zone Id", i);
 
                 if (!online)
-                    packet.ReadUInt32("Last Online", i);
+                {
+                    if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                        packet.ReadSingle("Last Online", i);
+                    else
+                        packet.ReadUInt32("Last Online", i);
+                }
 
                 packet.ReadCString("Public Note", i);
                 packet.ReadCString("Officer Note", i);
