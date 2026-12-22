@@ -1117,6 +1117,12 @@ namespace WowPacketParser.Parsing.Parsers
             }
         }
 
+        [Parser(Opcode.CMSG_UNLEARN_SKILL, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleUnlearnSkill(Packet packet)
+        {
+            packet.ReadUInt32("Skill Line ID");
+        }
+
         [Parser(Opcode.SMSG_BREAK_TARGET)]
         [Parser(Opcode.SMSG_DISMOUNT)]
         public static void HandleDismount(Packet packet)
