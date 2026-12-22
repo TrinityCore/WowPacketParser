@@ -47,7 +47,7 @@ namespace WowPacketParser.Parsing.Parsers
                         packet.ReadBytes("String", length);
                     }
 
-                    // var rest = (int)(packet.GetLength() - packet.GetPosition());
+                    packet.ReadBytes("Checks", (int)(packet.Length - packet.Position));
                     break;
                 }
                 case WardenServerOpcode.Data:
