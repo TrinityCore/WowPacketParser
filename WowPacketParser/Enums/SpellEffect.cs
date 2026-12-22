@@ -133,7 +133,7 @@
         ApplyAreaAuraFriend           = 128,
         ApplyAreaAuraEnemy            = 129,
         RedirectThreat                = 130,
-        Unk131                        = 131,
+        PlaySound                     = 131,
         PlayMusic                     = 132,
         UnlearnSpecialization         = 133,
         KillCredit2                   = 134,
