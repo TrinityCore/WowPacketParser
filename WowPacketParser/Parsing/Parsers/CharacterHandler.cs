@@ -117,6 +117,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByteE<Race>("Race");
         }
 
+        [Parser(Opcode.CMSG_SET_PLAYER_DECLINED_NAMES, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleSetPlayerDeclinedNames(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+            packet.ReadCString("Name");
+            for (var i = 0; i < 5; ++i)
+                packet.ReadCString("Declined Name", i);
+        }
+
         [Parser(Opcode.CMSG_CHAR_CUSTOMIZE)]
         public static void HandleClientCharCustomize(Packet packet)
         {
