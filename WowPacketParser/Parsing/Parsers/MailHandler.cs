@@ -161,7 +161,7 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt64("GUID", i);
                 packet.ReadUInt32("Sender Id", i);
                 packet.ReadUInt32("Message type", i);
-                packet.ReadUInt32("Stationery", i);
+                packet.ReadUInt32E<MailStationery>("Stationery", i);
                 packet.ReadSingle("Time?", i);
             }
         }
@@ -188,7 +188,7 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadCString("Receiver");
             packet.ReadCString("Subject");
             packet.ReadCString("Body");
-            packet.ReadUInt32("Stationery?");
+            packet.ReadUInt32E<MailStationery>("Stationery");
             packet.ReadUInt32("Unk Uint32");
             var items = packet.ReadByte("Item Count");
             for (var i = 0; i < items; ++i)
