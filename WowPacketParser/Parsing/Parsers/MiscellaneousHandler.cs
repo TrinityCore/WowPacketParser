@@ -1208,6 +1208,7 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.CMSG_REQUEST_VEHICLE_PREV_SEAT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         [Parser(Opcode.SMSG_CHAT_WRONG_FACTION, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         [Parser(Opcode.SMSG_FEIGN_DEATH_RESISTED, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.SMSG_FORCED_DEATH_UPDATE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleZeroLengthPackets(Packet packet)
         {
         }
