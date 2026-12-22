@@ -56,7 +56,10 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleConvertRune(Packet packet)
         {
             packet.ReadByte("Index");
-            packet.ReadByte("New Rune Type");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadByteE<RuneType>("New Rune Type");
+            else
+                packet.ReadByte("New Rune Type");
         }
 
         [Parser(Opcode.SMSG_ADD_RUNE_POWER)]
