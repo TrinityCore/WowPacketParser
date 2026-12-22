@@ -50,7 +50,7 @@ namespace WowPacketParser.Parsing.Parsers
                     case "Movement":
                     {
                         var guid = ClientVersion.AddedInVersion(ClientVersionBuild.V3_1_2_9901) ? packet.ReadPackedGuid("GUID", i) : packet.ReadGuid("GUID", i);
-                        ReadMovementUpdateBlock(packet, guid, i);
+                        ReadMovementUpdateBlock(packet, guid, i, false);
                         // Should we update Storage.Object?
                         break;
                     }
@@ -2912,7 +2912,7 @@ namespace WowPacketParser.Parsing.Parsers
             return moveInfo;
         }
 
-        private static MovementInfo ReadMovementUpdateBlock(Packet packet, WowGuid guid, object index)
+        private static MovementInfo ReadMovementUpdateBlock(Packet packet, WowGuid guid, object index, bool hasUpdateFlags = true)
         {
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_1_0_16309))
                 return ReadMovementUpdateBlock510(packet, guid, index);
@@ -2932,7 +2932,9 @@ namespace WowPacketParser.Parsing.Parsers
             var moveInfo = new MovementInfo();
 
             UpdateFlag flags;
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_1_0_9767))
+            if (!hasUpdateFlags)
+                flags = UpdateFlag.Living;
+            else if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_1_0_9767))
                 flags = packet.ReadUInt16E<UpdateFlag>("Update Flags", index);
             else
                 flags = packet.ReadByteE<UpdateFlag>("Update Flags", index);
