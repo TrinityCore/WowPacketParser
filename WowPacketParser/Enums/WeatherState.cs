@@ -4,6 +4,7 @@ namespace WowPacketParser.Enums
     {
         Fine            = 0,
         Fog             = 1,
+        Drizzle         = 2,
         LightRain       = 3,
         MediumRain      = 4,
         HeavyRain       = 5,
