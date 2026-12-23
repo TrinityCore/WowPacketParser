@@ -18,7 +18,10 @@ namespace WowPacketParser.Parsing.Parsers
             for (var i = 0; i < count; i++)
             {
                 packet.ReadByteE<FactionFlag>("Faction Flags", i);
-                packet.ReadUInt32E<ReputationRank>("Faction Standing", i);
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadInt32("Faction Standing", i); // reputation points, not a rank
+                else
+                    packet.ReadUInt32E<ReputationRank>("Faction Standing", i);
             }
         }
 

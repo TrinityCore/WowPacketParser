@@ -441,7 +441,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             WeatherState state = packet.ReadInt32E<WeatherState>("State");
             float grade = packet.ReadSingle("Grade");
-            byte unk = packet.ReadByte("Unk Byte"); // Type
+            byte unk = packet.ReadByte(ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164) ? "Abrupt" : "Unk Byte"); // Type
 
             Storage.WeatherUpdates.Add(new WeatherUpdate
             {
@@ -726,7 +726,13 @@ namespace WowPacketParser.Parsing.Parsers
                 return;
 
             packet.ReadByte("Honor Points");
-            packet.ReadUInt32("Kills");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadUInt16("Today Honorable Kills");
+                packet.ReadUInt16("Yesterday Honorable Kills");
+            }
+            else
+                packet.ReadUInt32("Kills");
             packet.ReadUInt32("Today");
             packet.ReadUInt32("Yesterday");
             packet.ReadUInt32("Life Time Kills");
@@ -837,7 +843,10 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Summoner GUID");
             packet.ReadInt32<AreaId>("Area ID");
-            packet.ReadTime("Summon Confirm Time");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadInt32("Summon Confirm Time (ms)");
+            else
+                packet.ReadTime("Summon Confirm Time");
         }
 
         [Parser(Opcode.CMSG_SUMMON_RESPONSE)]
