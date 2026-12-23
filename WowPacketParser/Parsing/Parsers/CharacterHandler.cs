@@ -83,11 +83,68 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32E<BarberShopResult>("Result");
         }
 
+        private static void ReadAppearance335(Packet packet)
+        {
+            packet.ReadByteE<Gender>("Gender");
+            packet.ReadByte("Skin");
+            packet.ReadByte("Hair Color");
+            packet.ReadByte("Hair Style");
+            packet.ReadByte("Facial Hair");
+            packet.ReadByte("Face");
+        }
+
+        [Parser(Opcode.CMSG_CHAR_RACE_CHANGE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAR_FACTION_CHANGE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleCharRaceOrFactionChange(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+            packet.ReadCString("New Name");
+            ReadAppearance335(packet);
+            packet.ReadByteE<Race>("Race");
+        }
+
+        [Parser(Opcode.SMSG_CHAR_FACTION_CHANGE_RESULT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleCharFactionChangeResult(Packet packet)
+        {
+            if (packet.ReadByteE<ResponseCode>("Response") != ResponseCode.RESPONSE_SUCCESS)
+                return;
+
+            var guid = packet.ReadGuid("GUID");
+            var name = packet.ReadCString("Name");
+            StoreGetters.AddName(guid, name);
+
+            ReadAppearance335(packet);
+            packet.ReadByteE<Race>("Race");
+        }
+
+        [Parser(Opcode.CMSG_SET_PLAYER_DECLINED_NAMES, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleSetPlayerDeclinedNames(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+            packet.ReadCString("Name");
+            for (var i = 0; i < 5; ++i)
+                packet.ReadCString("Declined Name", i);
+        }
+
+        [Parser(Opcode.SMSG_SET_PLAYER_DECLINED_NAMES_RESULT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleSetPlayerDeclinedNamesResult(Packet packet)
+        {
+            if (packet.ReadUInt32("Result") == 0) // any other value is a generic error
+                packet.ReadGuid("GUID");
+        }
+
         [Parser(Opcode.CMSG_CHAR_CUSTOMIZE)]
         public static void HandleClientCharCustomize(Packet packet)
         {
             packet.ReadGuid("GUID");
             packet.ReadCString("New Name");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                ReadAppearance335(packet);
+                return;
+            }
+
             packet.ReadByteE<Gender>("Gender");
             packet.ReadByte("Skin");
             packet.ReadByte("Face");
@@ -106,6 +163,12 @@ namespace WowPacketParser.Parsing.Parsers
             var name = packet.ReadCString("Name");
 
             StoreGetters.AddName(guid, name);
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                ReadAppearance335(packet);
+                return;
+            }
 
             packet.ReadByteE<Gender>("Gender");
             packet.ReadByte("Skin");
