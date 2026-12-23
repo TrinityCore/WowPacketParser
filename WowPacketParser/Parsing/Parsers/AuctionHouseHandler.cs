@@ -137,7 +137,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadValue("Bid", AuctionSize);
             packet.ReadValue("Diff", AuctionSize);
             packet.ReadUInt32<ItemId>("Item Entry");
-            packet.ReadUInt32("Unk UInt32 1");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadInt32("Item Random Property ID");
+            else
+                packet.ReadUInt32("Unk UInt32 1");
         }
 
         [Parser(Opcode.SMSG_AUCTION_OWNER_NOTIFICATION)]
@@ -148,8 +151,16 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadValue("Diff", AuctionSize);
             packet.ReadGuid("Bidder GUID");
             packet.ReadUInt32<ItemId>("Item Entry");
-            packet.ReadUInt32("Unk UInt32 4");
-            packet.ReadSingle("Unk float 5");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadInt32("Item Random Property ID");
+                packet.ReadSingle("Mail Delay"); // seconds until the auction mail arrives
+            }
+            else
+            {
+                packet.ReadUInt32("Unk UInt32 4");
+                packet.ReadSingle("Unk float 5");
+            }
         }
 
         [Parser(Opcode.CMSG_AUCTION_LIST_BIDDER_ITEMS)]
@@ -190,7 +201,10 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt32("Item Count", i);
                 packet.ReadInt32("Item Spell Charges", i);
                 //packet.ReadUInt32E<ItemProtoFlags>("Item Flags", i);
-                packet.ReadUInt32("Unk UInt32 1", i);
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadUInt32E<ItemFieldFlags>("Item Flags", i);
+                else
+                    packet.ReadUInt32("Unk UInt32 1", i);
                 packet.ReadGuid("Owner", i);
                 packet.ReadValue("Start Bid", AuctionSize, i);
                 packet.ReadValue("Out Bid", AuctionSize, i);

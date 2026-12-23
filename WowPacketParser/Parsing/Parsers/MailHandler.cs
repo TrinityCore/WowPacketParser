@@ -78,7 +78,10 @@ namespace WowPacketParser.Parsing.Parsers
                         packet.ReadInt32<GOId>("Entry", i);
                         break;
                     case MailType.Item:
-                        packet.ReadInt32<ItemId>("Entry", i);
+                        if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                            packet.ReadInt32("Entry", i);
+                        else
+                            packet.ReadInt32<ItemId>("Entry", i);
                         break;
                     case (MailType)1:
                     case MailType.Auction:
@@ -95,12 +98,18 @@ namespace WowPacketParser.Parsing.Parsers
                     packet.ReadUInt32("Item Text Id", i);
 
                 packet.ReadUInt32("Package", i); // Package.dbc ID
-                packet.ReadUInt32("Stationery", i); // Stationary.dbc ID
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadUInt32E<MailStationery>("Stationery", i);
+                else
+                    packet.ReadUInt32("Stationery", i); // Stationary.dbc ID
                 if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_2_2_14545))
                     packet.ReadUInt64("Money", i);
                 else
                     packet.ReadUInt32("Money", i);
-                packet.ReadUInt32("Flags", i);
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadUInt32E<MailFlag>("Flags", i);
+                else
+                    packet.ReadUInt32("Flags", i);
                 packet.ReadSingle("Time", i);
                 packet.ReadUInt32("Template Id", i); // MailTemplate.dbc ID
                 packet.ReadCString("Subject", i);
@@ -163,7 +172,10 @@ namespace WowPacketParser.Parsing.Parsers
                 packet.ReadUInt64("GUID", i);
                 packet.ReadUInt32("Sender Id", i);
                 packet.ReadUInt32("Message type", i);
-                packet.ReadUInt32("Stationery", i);
+                if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                    packet.ReadUInt32E<MailStationery>("Stationery", i);
+                else
+                    packet.ReadUInt32("Stationery", i);
                 packet.ReadSingle("Time?", i);
             }
         }
@@ -176,7 +188,7 @@ namespace WowPacketParser.Parsing.Parsers
             var error = packet.ReadUInt32E<MailErrorType>("Mail Error");
             if (error == MailErrorType.Equip)
                 packet.ReadUInt32("Equip Error");
-            else if (action == MailActionType.AttachmentExpired)
+            else if (action == MailActionType.ItemTaken)
             {
                 packet.ReadUInt32("Item Low GUID");
                 packet.ReadUInt32("Item count");
@@ -190,7 +202,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadCString("Receiver");
             packet.ReadCString("Subject");
             packet.ReadCString("Body");
-            packet.ReadUInt32("Stationery?");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32E<MailStationery>("Stationery");
+            else
+                packet.ReadUInt32("Stationery?");
             packet.ReadUInt32("Unk Uint32");
             var items = packet.ReadByte("Item Count");
             for (var i = 0; i < items; ++i)
