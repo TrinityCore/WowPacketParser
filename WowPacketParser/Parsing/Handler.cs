@@ -88,7 +88,8 @@ namespace WowPacketParser.Parsing
 
         private static readonly Dictionary<KeyValuePair<ClientVersionBuild, Opcode>, Action<Packet>> VersionHandlers = new Dictionary<KeyValuePair<ClientVersionBuild, Opcode>, Action<Packet>>(1000);
 
-        public static void Parse(Packet packet, bool isMultiple = false)
+        /// <param name="sharesBuffer">The packet is followed by others in the same buffer, so unread bytes are not an error</param>
+        public static void Parse(Packet packet, bool isMultiple = false, bool sharesBuffer = false)
         {
             ParsedStatus status;
 
@@ -139,7 +140,7 @@ namespace WowPacketParser.Parsing
                 {
                     handler(packet);
 
-                    if (packet.Position == packet.Length)
+                    if (sharesBuffer || packet.Position == packet.Length)
                         status = ParsedStatus.Success;
                     else
                     {

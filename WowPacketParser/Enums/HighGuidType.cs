@@ -235,14 +235,17 @@ namespace WowPacketParser.Enums
         Group         = 0x105,
         BattleGround2 = 0x109,
         MOTransport   = 0x10C,
-        Unknown270    = 0x10E, // pets and mounts?
+        Spell         = 0x10E, // pets, mounts and item crafts, low is the id of the spell
         Guild         = 0x10F,
         Item          = 0x400, // Container
+        ChatChannel   = 0xE00, // 0xE??0: chat channel (voice chat), the other digits change with the realm
         DynObject     = 0xF00, // Corpses
         GameObject    = 0xF01,
         Transport     = 0xF02,
         Unit          = 0xF03,
         Pet           = 0xF04,
-        Vehicle       = 0xF05
+        Vehicle       = 0xF05,
+
+        Invalid       = 0xF0F  // e.g. 0xFFFFFFFFFFFFFFFE, sent as aura caster or unit target
     }
 }

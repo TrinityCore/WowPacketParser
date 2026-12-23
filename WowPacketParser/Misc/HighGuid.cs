@@ -24,7 +24,9 @@ namespace WowPacketParser.Misc
                 HighGuidTypeLegacy.Unit => HighGuidType.Creature,
                 HighGuidTypeLegacy.Pet => HighGuidType.Pet,
                 HighGuidTypeLegacy.Vehicle => HighGuidType.Vehicle,
-                HighGuidTypeLegacy.Unknown270 => HighGuidType.Null,
+                HighGuidTypeLegacy.Spell => HighGuidType.Spell,
+                HighGuidTypeLegacy.ChatChannel => HighGuidType.ChatChannel,
+                HighGuidTypeLegacy.Invalid => HighGuidType.Invalid,
                 _ => throw new ArgumentOutOfRangeException(nameof(high), high, "0x" + high.ToString("X"))
             };
         }
