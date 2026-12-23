@@ -1395,6 +1395,7 @@ namespace WowPacketParser.Enums.Version
                 case ClientVersionBuild.V2_5_6_69795:
                 case ClientVersionBuild.V2_5_6_70006:
                 case ClientVersionBuild.V2_5_6_70577:
+                case ClientVersionBuild.V2_5_6_71321:
                 {
                     return ClientVersionBuild.V2_5_6_68502;
                 }
