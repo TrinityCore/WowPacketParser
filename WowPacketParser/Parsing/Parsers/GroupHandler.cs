@@ -423,7 +423,10 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_GROUP_INVITE, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_4_15595)]
         public static void HandleGroupInviteResponse(Packet packet)
         {
-            packet.ReadBool("invited/already in group flag?");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadBool("Can Accept");
+            else
+                packet.ReadBool("invited/already in group flag?");
             packet.ReadCString("Name");
             packet.ReadInt32("Unk Int32 1");
             var count = packet.ReadByte("Count");
@@ -538,7 +541,10 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleRaidGroupOnly(Packet packet)
         {
             packet.ReadInt32("Time left");
-            packet.ReadInt32E<InstanceStatus>("Group Type Status?");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadInt32E<RaidGroupReason>("Reason");
+            else
+                packet.ReadInt32E<InstanceStatus>("Group Type Status?");
         }
 
         [Parser(Opcode.SMSG_REAL_GROUP_UPDATE)]

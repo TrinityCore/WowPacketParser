@@ -412,8 +412,11 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_REPORT_PVP_AFK_RESULT)]
         public static void HandleReportPvPAFKResult(Packet packet)
         {
-            // First three bytes = result, 5 -> enabled, else except 6 -> disabled
-            packet.ReadByte("Unk byte");
+            // Only the first byte is the result, the client reads the rest but does not use it
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadByteE<ReportPvPAFKResult>("Result");
+            else
+                packet.ReadByte("Unk byte");
             packet.ReadByte("Unk byte");
             packet.ReadByte("Unk byte");
             packet.ReadGuid("Unk guid");
@@ -824,10 +827,16 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ARENA_TEAM_COMMAND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_0_6a_13623)]
         public static void HandleArenaTeamCommandResult(Packet packet)
         {
-            packet.ReadUInt32("Action"); // FIXME: Use enum
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32E<ArenaTeamCommandType>("Action");
+            else
+                packet.ReadUInt32("Action"); // FIXME: Use enum
             packet.ReadCString("Team Name");
             packet.ReadCString("Player Name");
-            packet.ReadUInt32("ErrorId"); // FIXME: Use enum
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32E<ArenaCommandResult>("ErrorId");
+            else
+                packet.ReadUInt32("ErrorId"); // FIXME: Use enum
         }
 
         [Parser(Opcode.SMSG_ARENA_TEAM_COMMAND_RESULT, ClientVersionBuild.V4_0_6a_13623, ClientVersionBuild.V4_3_4_15595)]
@@ -841,7 +850,10 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ARENA_TEAM_EVENT)]
         public static void HandleArenaTeamEvent(Packet packet)
         {
-            packet.ReadByteE<ArenaEvent>("Event");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadByteE<ArenaEvent335>("Event");
+            else
+                packet.ReadByteE<ArenaEvent>("Event");
             var count = packet.ReadByte("Count");
             for (var i = 0; i < count; ++i)
                 packet.ReadCString("Param", i);
