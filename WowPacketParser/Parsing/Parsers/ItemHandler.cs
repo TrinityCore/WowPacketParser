@@ -178,7 +178,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadGuid("GUID");
             packet.ReadUInt32("From NPC");
             packet.ReadUInt32("Created");
-            packet.ReadUInt32("Unk Uint32");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                packet.ReadUInt32("Show Chat Message");
+            else
+                packet.ReadUInt32("Unk Uint32");
             packet.ReadByte("Slot");
             packet.ReadInt32("Item Slot");
             packet.ReadUInt32<ItemId>("Entry");
@@ -206,11 +209,23 @@ namespace WowPacketParser.Parsing.Parsers
 
         [Parser(Opcode.CMSG_GET_ITEM_PURCHASE_DATA)]
         [Parser(Opcode.SMSG_READ_ITEM_RESULT_OK)]
-        [Parser(Opcode.SMSG_READ_ITEM_RESULT_FAILED)]
         [Parser(Opcode.CMSG_ITEM_PURCHASE_REFUND)]
         public static void HandleReadItem(Packet packet)
         {
             packet.ReadGuid("Item GUID");
+        }
+
+        [Parser(Opcode.SMSG_READ_ITEM_RESULT_FAILED)]
+        public static void HandleReadItemResultFailed(Packet packet)
+        {
+            packet.ReadGuid("Item GUID");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                var reason = packet.ReadByteE<ReadItemFailedReason>("Reason");
+                if (reason == ReadItemFailedReason.Translating)
+                    packet.ReadUInt32("Delay");
+            }
         }
 
         [Parser(Opcode.SMSG_ITEM_REFUND_INFO_RESPONSE, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_4_15595)]
@@ -264,6 +279,24 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleItemRefundResult(Packet packet)
         {
             packet.ReadGuid("Item Guid");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                var error = packet.ReadInt32E<ItemPurchaseRefundResult>("Error ID");
+                if (error != ItemPurchaseRefundResult.Ok)
+                    return;
+
+                packet.ReadUInt32("Money Cost");
+                packet.ReadUInt32("Honor Cost");
+                packet.ReadUInt32("Arena Cost");
+                for (var i = 0; i < 5; ++i)
+                {
+                    packet.ReadUInt32<ItemId>("Extended Cost Entry", i);
+                    packet.ReadUInt32("Extended Cost Count", i);
+                }
+                return;
+            }
+
             packet.ReadInt32("Error ID");
         }
 
@@ -379,7 +412,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Vendor GUID");
             packet.ReadUInt32<ItemId>("Entry");
-            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545))
+            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545) && !ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
                 packet.ReadInt32("Param");
             packet.ReadByteE<BuyResult>("Result");
         }
@@ -390,6 +423,15 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadGuid("Vendor GUID");
             packet.ReadUInt32<ItemId>("Entry");
             packet.ReadUInt32("Slot");
+
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadGuid("Bag GUID");
+                packet.ReadByte("Bag Slot");
+                packet.ReadUInt32("Count");
+                return;
+            }
+
             packet.ReadUInt32("Count");
             packet.ReadGuid("Bag GUID");
             packet.ReadByte("Bag Slot");
@@ -598,7 +640,10 @@ namespace WowPacketParser.Parsing.Parsers
 
             item.Material = packet.ReadInt32E<Material>("Material");
 
-            item.SheathType = packet.ReadInt32E<SheathType>("Sheath Type");
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+                item.SheathType = (SheathType)packet.ReadInt32E<SheathType335>("Sheath Type");
+            else
+                item.SheathType = packet.ReadInt32E<SheathType>("Sheath Type");
 
             item.RandomPropery = packet.ReadInt32("Random Property");
 
