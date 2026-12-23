@@ -61,7 +61,7 @@ namespace WowPacketParser.Enums
         BagFull4                             = 56,
         ItemSoldOut                          = 57,
         ObjectIsBusy                         = 58,
-        None                                 = 59,
+        None                                 = 59, // FIXME: "item cannot be disenchanted" in the 3.3.5a (12340) client. Not verified in other versions
         NotInCombat                          = 60,
         NotWhileDisarmed                     = 61,
         BagFull6                             = 62,
@@ -92,8 +92,8 @@ namespace WowPacketParser.Enums
         PurchaseLevelTooLow                  = 87,
         CantEquipNeedTalent                  = 88,
         ItemMaxLimitCategoryEquippedExceeded = 89,
-        Unk90                                = 90,
-        Unk91                                = 91
+        ShapeshiftFormCannotEquip            = 90,
+        ItemInventoryFullSatchel             = 91
     }
 
     public enum InventoryResult440

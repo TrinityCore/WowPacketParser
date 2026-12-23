@@ -111,7 +111,7 @@ namespace WowPacketParser.Enums
         OneShotCustomSpell01                   = 402,
         OneShotCustomSpell02                   = 403,
         OneShotCustomSpell03                   = 404,
-        OneShotCustomSpell04                   = 495,
+        OneShotCustomSpell04                   = 495, // FIXME: 405 in the 3.3.5a (12340) client (Emotes.dbc), likely a typo. Not verified in other versions
         OneShotCustomSpell05                   = 406,
         OneShotCustomSpell06                   = 407,
         OneShotCustomSpell07                   = 408,

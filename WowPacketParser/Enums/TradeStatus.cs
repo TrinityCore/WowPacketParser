@@ -11,7 +11,7 @@ namespace WowPacketParser.Enums
         NoTarget      = 6,
         BackToTrade   = 7,
         Tradecomplete = 8,
-        Unk9          = 9,
+        Unaccept      = 9,
         TargetToFar   = 10,
         WrongFaction  = 11,
         CloseWindow   = 12,

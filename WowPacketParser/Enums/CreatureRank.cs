@@ -7,6 +7,6 @@ namespace WowPacketParser.Enums
         RareElite = 2,
         WorldBoss = 3,
         Rare      = 4,
-        Unknown   = 5
+        Trivial   = 5
     }
 }
