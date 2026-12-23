@@ -251,6 +251,7 @@ namespace WowPacketParser.Parsing.Parsers
         }
 
         [Parser(Opcode.SMSG_DUEL_OUT_OF_BOUNDS)]
+        [Parser(Opcode.SMSG_DUEL_IN_BOUNDS, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         [Parser(Opcode.SMSG_CANCEL_COMBAT)]
         [Parser(Opcode.CMSG_ATTACK_STOP)]
         [Parser(Opcode.SMSG_ATTACKSWING_NOTINRANGE)]

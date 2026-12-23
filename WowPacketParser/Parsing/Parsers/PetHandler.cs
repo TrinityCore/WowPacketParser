@@ -329,5 +329,30 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadByte("Stable Result");
         }
+
+        [Parser(Opcode.CMSG_STABLE_PET, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_BUY_STABLE_SLOT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleStablePet(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+        }
+
+        [Parser(Opcode.CMSG_UNSTABLE_PET, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_STABLE_SWAP_PET, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleUnstablePet(Packet packet)
+        {
+            packet.ReadGuid("GUID");
+            packet.ReadInt32("Pet Number");
+        }
+
+        [Parser(Opcode.SMSG_PET_NAME_INVALID, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandlePetNameInvalid(Packet packet)
+        {
+            packet.ReadUInt32E<PetNameInvalidReason>("Reason");
+            packet.ReadCString("Name");
+            if (packet.ReadBool("Has Declined Names"))
+                for (var i = 0; i < 5; ++i)
+                    packet.ReadCString("Declined Name", i);
+        }
     }
 }

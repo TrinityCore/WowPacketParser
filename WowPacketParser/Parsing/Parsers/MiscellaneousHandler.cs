@@ -591,6 +591,27 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32("Unk int32 4");
         }
 
+        [Parser(Opcode.CMSG_WHO_IS, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleWhoIsRequest(Packet packet)
+        {
+            packet.ReadCString("Character Name");
+        }
+
+        [Parser(Opcode.SMSG_WHO_IS, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleWhoIsResponse(Packet packet)
+        {
+            packet.ReadCString("Text");
+        }
+
+        [Parser(Opcode.CMSG_WORLD_TELEPORT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleWorldTeleport(Packet packet)
+        {
+            packet.ReadUInt32("Time");
+            packet.ReadInt32<MapId>("Map ID");
+            packet.ReadUInt64("Unk UInt64"); // always 0
+            packet.ReadVector4("Position");
+        }
+
         [Parser(Opcode.CMSG_WHO)]
         public static void HandleWhoRequest(Packet packet)
         {
@@ -1182,6 +1203,12 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_NEW_WORLD_ABORT)]
         [Parser(Opcode.CMSG_ROLE_POLL_BEGIN)]
         [Parser(Opcode.CMSG_UPDATE_VAS_PURCHASE_STATES)]
+        [Parser(Opcode.CMSG_OPENING_CINEMATIC, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_REQUEST_VEHICLE_NEXT_SEAT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_REQUEST_VEHICLE_PREV_SEAT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.SMSG_CHAT_WRONG_FACTION, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.SMSG_FEIGN_DEATH_RESISTED, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.SMSG_FORCED_DEATH_UPDATE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleZeroLengthPackets(Packet packet)
         {
         }
