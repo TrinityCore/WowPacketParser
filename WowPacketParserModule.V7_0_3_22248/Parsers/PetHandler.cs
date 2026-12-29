@@ -49,7 +49,10 @@ namespace WowPacketParserModule.V7_0_3_22248.Parsers
 
             ReadPetFlags(packet, "PetModeAndOrders");
 
-            const int maxCreatureSpells = 10;
+            var maxCreatureSpells = 10;
+            if (ClientVersion.AddedInVersion(ClientBranch.Retail, ClientVersionBuild.V12_1_7_71138))
+                maxCreatureSpells = 18;
+
             for (var i = 0; i < maxCreatureSpells; i++) // Read pet / vehicle spell ids
             {
                 var (slot, spellId) = V6_0_2_19033.Parsers.PetHandler.ReadPetAction(packet, "ActionButtons", i);
