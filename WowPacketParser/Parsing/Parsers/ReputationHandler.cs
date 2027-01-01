@@ -17,7 +17,7 @@ namespace WowPacketParser.Parsing.Parsers
             var count = packet.ReadInt32("Count");
             for (var i = 0; i < count; i++)
             {
-                packet.ReadByteE<FactionFlag>("Faction Flags", i);
+                packet.ReadByteE<ReputationFlags>("Faction Flags", i);
                 packet.ReadInt32("Faction Standing", i);
             }
         }
