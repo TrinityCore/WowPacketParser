@@ -41,7 +41,7 @@ namespace WowPacketParserModule.V4_4_0_54481.Parsers
                     packet.ReadInt32("FactionID");
 
                 packet.ReadUInt16E<ReputationFlags>("ReputationFlags", i);
-                packet.ReadUInt32E<ReputationRank>("FactionStanding", i);
+                packet.ReadUInt32("FactionStanding", i);
             }
 
             for (var i = 0; i < bonusCount; i++)
