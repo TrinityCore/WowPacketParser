@@ -33,7 +33,7 @@ namespace WowPacketParserModule.V7_0_3_22248.Parsers
             for (var i = 0; i < FactionCount; i++)
             {
                 packet.ReadByteE<ReputationFlags>("FactionFlags", i);
-                packet.ReadUInt32E<ReputationRank>("FactionStandings", i);
+                packet.ReadUInt32("FactionStandings", i);
             }
 
             for (var i = 0; i < FactionCount; i++)

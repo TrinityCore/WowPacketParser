@@ -14,7 +14,7 @@ namespace WowPacketParserModule.V3_4_0_45166.Parsers
             for (var i = 0; i < 443; i++)
             {
                 packet.ReadUInt16E<ReputationFlags>("FactionFlags", i);
-                packet.ReadUInt32E<ReputationRank>("FactionStandings", i);
+                packet.ReadUInt32("FactionStandings", i);
             }
 
             for (var i = 0; i < 443; i++)
@@ -41,14 +41,14 @@ namespace WowPacketParserModule.V3_4_0_45166.Parsers
 
             for (var i = 0; i < factionCount; i++)
             {
-                packet.ReadInt32("FactionID", i);                
+                packet.ReadInt32("FactionID", i);
                 packet.ReadUInt16E<ReputationFlags>("ReputationFlags", i);
-                packet.ReadUInt32E<ReputationRank>("FactionStanding", i);
+                packet.ReadUInt32("FactionStanding", i);
             }
 
             for (var i = 0; i < bonusCount; i++)
             {
-                packet.ReadInt32("FactionID", i);                
+                packet.ReadInt32("FactionID", i);
                 packet.ReadBit("FactionHasBonus", i);
                 packet.ResetBitReader();
             }

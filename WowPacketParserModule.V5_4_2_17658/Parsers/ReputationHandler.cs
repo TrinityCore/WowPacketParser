@@ -18,12 +18,12 @@ namespace WowPacketParserModule.V5_4_2_17658.Parsers
         {
             for (var i = 0; i < 256; i++)
             {
-                packet.ReadUInt32E<ReputationRank>("Faction Standing", i);
-                packet.ReadByteE<ReputationFlags>("Faction Flags", i);
+                packet.ReadUInt32("FactionStanding", i);
+                packet.ReadByteE<ReputationFlags>("FactionFlags", i);
             }
 
             for (var i = 0; i < 256; i++)
-                packet.ReadBit("Count", i);
+                packet.ReadBit("FactionHasBonus", i);
         }
     }
 }
