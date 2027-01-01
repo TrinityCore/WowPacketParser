@@ -800,7 +800,7 @@ namespace WowPacketParser.Enums.Version.V4_3_0_15005
             {Opcode.SMSG_RECEIVED_MAIL, 3232},
             {Opcode.SMSG_CONNECT_TO, 1795},
             {Opcode.SMSG_REFER_A_FRIEND_FAILURE, 23712},
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 16544},
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 16544},
             {Opcode.SMSG_REQUEST_CEMETERY_LIST_RESPONSE, 3256},
             {Opcode.SMSG_REQUEST_PVP_REWARDS_RESPONSE, 9226},
             {Opcode.SMSG_SETUP_RESEARCH_HISTORY, 17544},

@@ -1408,7 +1408,7 @@ namespace WowPacketParser.Enums.Version.V6_0_3_19103
             {Opcode.SMSG_REMOVE_ITEM_PASSIVE, 0x148A},
             {Opcode.SMSG_REMOVE_LOSS_OF_CONTROL, 0x0307},
             {Opcode.SMSG_REPLACE_TROPHY_RESPONSE, 0x13C2},
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 0x0A0E},
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 0x0A0E},
             {Opcode.SMSG_REQUEST_CEMETERY_LIST_RESPONSE, 0x059E},
             {Opcode.SMSG_REQUEST_PVP_REWARDS_RESPONSE, 0x1DAE},
             {Opcode.SMSG_RESEARCH_COMPLETE, 0x0B3A},
