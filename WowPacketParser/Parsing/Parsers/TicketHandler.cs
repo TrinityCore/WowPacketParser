@@ -8,6 +8,22 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.CMSG_GM_SURVEY_SUBMIT)]
         public static void HandleGMSurveySubmit(Packet packet)
         {
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadUInt32("GM Survey Id");
+                for (var i = 0; i < 10; ++i)
+                {
+                    var questionId = packet.ReadUInt32("Question Id", i);
+                    if (questionId == 0)
+                        break;
+                    packet.ReadByte("Rank", i);
+                    packet.ReadCString("Answer", i);
+                }
+
+                packet.ReadCString("Comment");
+                return;
+            }
+
             var count = packet.ReadUInt32("Survey Question Count");
             for (var i = 0; i < count; ++i)
             {

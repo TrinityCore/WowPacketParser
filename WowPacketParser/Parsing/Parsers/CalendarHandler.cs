@@ -319,6 +319,14 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.CMSG_CALENDAR_COMPLAIN, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_4_15595)]
         public static void HandleCalendarComplain(Packet packet)
         {
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                packet.ReadGuid("GUID");
+                packet.ReadInt64("Event ID");
+                packet.ReadInt64("Invite ID");
+                return;
+            }
+
             packet.ReadInt64("Event ID");
             packet.ReadGuid("GUID");
         }

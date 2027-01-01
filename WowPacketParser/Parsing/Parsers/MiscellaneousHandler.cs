@@ -1143,6 +1143,14 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_REFER_A_FRIEND_FAILURE)]
         public static void HandleRaFFailure(Packet packet)
         {
+            if (ClientVersion.InVersion(ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164))
+            {
+                var reason = packet.ReadInt32E<ReferAFriendError>("Reason");
+                if (reason == ReferAFriendError.NotInGroup)
+                    packet.ReadCString("Name");
+                return;
+            }
+
             packet.ReadInt32("Reason");
             packet.ResetBitReader();
             var len = packet.ReadBits(6);
