@@ -9,6 +9,13 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.CMSG_CHAT_CHANNEL_UNSILENCE_VOICE)]
         [Parser(Opcode.CMSG_CHAT_CHANNEL_SILENCE_ALL)]
         [Parser(Opcode.CMSG_CHAT_CHANNEL_UNSILENCE_ALL)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_SET_OWNER, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_MODERATOR, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_UNMODERATOR, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_MUTE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_UNMUTE, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_KICK, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        [Parser(Opcode.CMSG_CHAT_CHANNEL_UNBAN, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleChannelSilencing(Packet packet)
         {
             packet.ReadCString("Channel Name");

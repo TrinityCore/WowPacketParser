@@ -21,6 +21,14 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadCString("Comment");
         }
 
+        [Parser(Opcode.CMSG_GM_LAG_REPORT, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleGMLagReport(Packet packet)
+        {
+            packet.ReadUInt32E<GMLagReportType>("Type");
+            packet.ReadInt32<MapId>("Map ID");
+            packet.ReadVector3("Position");
+        }
+
         [Parser(Opcode.CMSG_GM_TICKET_CREATE)]
         public static void HandleGMTicketCreate(Packet packet)
         {

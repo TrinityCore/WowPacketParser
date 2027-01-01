@@ -185,6 +185,13 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32("Unk");
         }
 
+        [Parser(Opcode.SMSG_INSTANCE_RESET_FAILED, ClientVersionBuild.V3_3_5a_12340, ClientVersionBuild.V4_0_1_13164)]
+        public static void HandleInstanceResetFailed(Packet packet)
+        {
+            packet.ReadUInt32E<InstanceResetFailedReason>("Reason");
+            packet.ReadInt32<MapId>("Map ID");
+        }
+
         [Parser(Opcode.SMSG_INSTANCE_RESET)]
         public static void HandleUpdateInstanceReset(Packet packet)
         {
