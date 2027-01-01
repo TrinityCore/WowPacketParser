@@ -859,7 +859,7 @@ namespace WowPacketParser.Enums.Version.V5_1_0_16309
             {Opcode.SMSG_REFER_A_FRIEND_EXPIRED, 0x0F0D},
             {Opcode.SMSG_REFER_A_FRIEND_FAILURE, 0x0C64},
             {Opcode.SMSG_REFORGE_RESULT, 0x095D},
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 0x03A4},
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 0x03A4},
             {Opcode.SMSG_REQUEST_CEMETERY_LIST_RESPONSE, 0x0075},
             {Opcode.SMSG_REQUEST_PVP_REWARDS_RESPONSE, 0x023D},
             {Opcode.SMSG_RESEARCH_COMPLETE, 0x0F99},

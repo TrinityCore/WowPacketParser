@@ -1080,7 +1080,7 @@ namespace WowPacketParser.Enums.Version.V3_3_5a_12340
             {Opcode.SMSG_COMSAT_DISCONNECT, 0x3E1},
             {Opcode.SMSG_COMSAT_CONNECT_FAIL, 0x3E2},
             {Opcode.SMSG_VOICE_CHAT_STATUS, 0x3E3},
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 0x3E5},
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 0x3E5},
             {Opcode.SMSG_GUILD_BANK_QUERY_RESULTS, 0x3E8},
             {Opcode.SMSG_USERLIST_ADD, 0x3F0},
             {Opcode.SMSG_USERLIST_REMOVE, 0x3F1},

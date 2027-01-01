@@ -1026,7 +1026,7 @@ namespace WowPacketParser.Enums.Version.V4_0_3_13329
             {Opcode.SMSG_RECEIVED_MAIL, 0x2122}, // (0x4A54)(0x0285) //
             {Opcode.SMSG_CONNECT_TO, 0x9000}, // (0x8400)(0x050D) //}, uint16 port}, uint32 unk}, uint8[20] hash (ip + port}, seed=sessionkey)
             {Opcode.SMSG_REFER_A_FRIEND_FAILURE, 0x7F7C}, // (0xC259)(0x0421) //
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 0xFFA7}, // NF(0x239D)(0x03E5) //
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 0xFFA7}, // NF(0x239D)(0x03E5) //
             {Opcode.SMSG_RESET_FAILED_NOTIFY, 0xFFB1}, // NF(0xA258)(0x0396) //
             {Opcode.SMSG_RESISTLOG, 0x01D6}, // NF()(0x01D6) //
             {Opcode.SMSG_RESPOND_INSPECT_ACHIEVEMENTS, 0xFF9E}, // NF(0xE303)(0x046C) //o before CallHandler

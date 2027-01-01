@@ -1093,7 +1093,7 @@ namespace WowPacketParser.Enums.Version.V4_0_6_13596
             {Opcode.SMSG_CONNECT_TO, 0x0201B},
             {Opcode.SMSG_REFER_A_FRIEND_FAILURE, 0x07F7C},
             //{Opcode.SMSG_REFORGE_OPEN_FROM_GOSSIP, 0x00C5C},
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 0x078E8},
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 0x078E8},
             //{Opcode.SMSG_REQUEST_WAR_GAME_RESPONSE, 0x00C1C},
             {Opcode.SMSG_RESET_FAILED_NOTIFY, 0x0BD5C}, //4.0.3a13329-403
             {Opcode.SMSG_RESISTLOG, 0x10084}, //UnknownopcodeID

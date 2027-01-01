@@ -409,7 +409,7 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByte("Slot");
         }
 
-        [Parser(Opcode.SMSG_REPORT_PVP_AFK_RESULT)]
+        [Parser(Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT)]
         public static void HandleReportPvPAFKResult(Packet packet)
         {
             packet.ReadByteE<ReportPvPAFKResult>("Result");

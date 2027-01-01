@@ -744,7 +744,7 @@ namespace WowPacketParser.Enums.Version.V4_2_0_14333
             {Opcode.SMSG_RECEIVED_MAIL, 0x7EEB},
             {Opcode.SMSG_CONNECT_TO, 0x410},
             {Opcode.SMSG_REFER_A_FRIEND_FAILURE, 0x66BF},
-            {Opcode.SMSG_REPORT_PVP_AFK_RESULT, 0x76AA},
+            {Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT, 0x76AA},
             {Opcode.SMSG_RESUME_COMMS, 0xC10},
             {Opcode.SMSG_RESURRECT_REQUEST, 0x322E},
             {Opcode.SMSG_RWHOIS, 0xE63A},
