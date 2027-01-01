@@ -201,7 +201,7 @@ namespace WowPacketParserModule.V5_4_8_18291.Parsers
         {
             WeatherState state = packet.ReadInt32E<WeatherState>("State");
             float grade = packet.ReadSingle("Grade");
-            Bit unk = packet.ReadBit("Unk Bit"); // Type
+            var abrupt = packet.ReadBit("Abrupt");
 
             Storage.WeatherUpdates.Add(new WeatherUpdate
             {
@@ -209,7 +209,7 @@ namespace WowPacketParserModule.V5_4_8_18291.Parsers
                 ZoneId = 0, // fixme
                 State = state,
                 Grade = grade,
-                Unk = unk
+                Abrupt = abrupt
             }, packet.TimeSpan);
         }
 

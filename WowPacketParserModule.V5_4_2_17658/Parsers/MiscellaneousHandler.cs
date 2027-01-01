@@ -42,7 +42,7 @@ namespace WowPacketParserModule.V5_4_2_17658.Parsers
         [Parser(Opcode.SMSG_WEATHER)]
         public static void HandleWeatherStatus(Packet packet)
         {
-            var unk = packet.ReadBit("Unk Bit"); // Type
+            var abrupt = packet.ReadBit("Abrupt");
             var grade = packet.ReadSingle("Grade");
             var state = packet.ReadInt32E<WeatherState>("State");
 
@@ -52,7 +52,7 @@ namespace WowPacketParserModule.V5_4_2_17658.Parsers
                 ZoneId = 0, // fixme
                 State = state,
                 Grade = grade,
-                Unk = unk
+                Abrupt = abrupt
             }, packet.TimeSpan);
         }
 
