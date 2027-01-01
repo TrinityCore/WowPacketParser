@@ -19,6 +19,6 @@ namespace WowPacketParser.Store.Objects
         public float? Grade;
 
         [DBFieldName("unk")]
-        public byte? Unk;
+        public byte? Abrupt;
     }
 }
