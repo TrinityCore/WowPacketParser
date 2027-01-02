@@ -25,6 +25,9 @@ namespace WowPacketParser.Enums.Version.V2_5_6_68502
             { Opcode.CMSG_AREA_TRIGGER, 0x3E0088 },
             { Opcode.CMSG_SEND_TEXT_EMOTE, 0x3F0014 },
             { Opcode.CMSG_USE_ITEM, 0x3E015C },
+
+            { Opcode.CMSG_MOVE_FORCE_ROOT_ACK, 0x42002C },
+            { Opcode.CMSG_MOVE_FORCE_UNROOT_ACK, 0x42002D },
         };
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new()
@@ -65,6 +68,12 @@ namespace WowPacketParser.Enums.Version.V2_5_6_68502
             { Opcode.SMSG_PET_SPELLS_MESSAGE, 0x660014 },
             { Opcode.SMSG_SPELL_NON_MELEE_DAMAGE_LOG, 0x660021 },
             { Opcode.SMSG_SPELL_INSTAKILL_LOG, 0x660022 },
+
+            { Opcode.SMSG_MOVE_ROOT, 0x5E0029 },
+            { Opcode.SMSG_MOVE_SPLINE_ROOT, 0x5E004B },
+            { Opcode.SMSG_MOVE_SPLINE_UNROOT, 0x5E004C },
+            { Opcode.SMSG_MOVE_UNROOT, 0x5E002A },
+            { Opcode.SMSG_CONTROL_UPDATE, 0x4600F2 },
         };
 
         private static readonly BiDictionary<Opcode, int> MiscOpcodes = new();
